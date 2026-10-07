@@ -1,4 +1,4 @@
-import { injectLayout, buildLeftSidebar, buildRightSidebar, initTabs, initCarousel, getQueryParam } from '../layout.js'
+import { injectLayout, buildOffresCard, buildOkserCard, buildConnexionCard, initTabs, initCarousel, getQueryParam } from '../layout.js'
 
 injectLayout('')
 
@@ -60,22 +60,19 @@ const content = {
       </ul>
       <h3>PREVENTION SECOURISME</h3>
       <p>Faire des rondes périodiques, à pied ou dans un véhicule, pour inspecter les zones désignées des bâtiments ou des sites et relever toutes anomalies. Rechercher et signaler aux autorités compétentes les dangers d'incendie, les anomalies dans le fonctionnement des systèmes ou l'interruption des services d'utilité publique (électricité, chauffage, eau).</p>
-      <ul>
-        <li>Surveiller et assurer le bon fonctionnement des équipements de sécurité et d'alarme.</li>
-        <li>Prêter secours en cas d'accident ou de malaise et alerter les secours appropriés.</li>
-        <li>Appliquer les premiers secours en attendant l'arrivée des équipes d'urgence.</li>
-        <li>Veiller au respect des normes de sécurité incendie dans les bâtiments.</li>
-        <li>Évacuer les locaux en cas de sinistre selon les procédures établies.</li>
-      </ul>
+      <p>Répondre aux urgences (incendie, inondation, …). Prodiguer les premiers soins. Assister les enfants égarés.</p>
     `,
     accueil: `
       <div class="sub-section">
         <h4>Hôtes et Hôtesses</h4>
-        <p>Nos hôtes et hôtesses sont l'image de marque de votre société. C'est pour cela que nous privilégions la ponctualité, le sourire, Nous recrutons des hôtes et hôtesses d'accueil pour tous types d'événementiels. Nos équipes sont polyvalentes ou spécialisées selon le profil recherché. La sous-traitance du service accueil de votre entreprise est le choix de la sérénité !</p>
+        <p>Nos hôtes et hôtesses sont l'image de marque de votre société. C'est pour cela que nous privilégions la ponctualité, le sourire,</p>
+        <p>Nous recrutons des hôtes et hôtesses d'accueil pour tous types d'événementiels. Nos équipes sont polyvalentes ou spécialisées selon le profil recherché.</p>
+        <p>La sous-traitance du service accueil de votre entreprise est le choix de la sérénité !</p>
       </div>
       <div class="sub-section">
         <h4>Accueil en Entreprise</h4>
-        <p>La majorité des contacts avec une entreprise s'établit par le téléphone. De la rapidité des réponses, de l'analyse des questions et de la courtoisie de l'accueil, dépend l'image de l'entreprise. La qualité du premier contact peut dépendre la perte ou le gain d'un marché. Nous vous offrons une gamme complète de services à la mesure de vos attentes :</p>
+        <p>La majorité des contacts avec une entreprise s'établit par le téléphone. De la rapidité des réponses, de l'analyse des questions et de la courtoisie de l'accueil, dépend l'image de l'entreprise. La qualité du premier contact peut dépendre la perte ou le gain d'un marché.</p>
+        <p>Nous vous offrons une gamme complète de services à la mesure de vos attentes :</p>
         <ul>
           <li>Accueil des visiteurs et du personnel Renseignements, contrôle et orientation des visiteurs</li>
           <li>Réception et aiguillage des appels téléphoniques entrants Pesée et tarification du courrier</li>
@@ -88,44 +85,16 @@ const content = {
         <h4>Animation et Promotion des Ventes</h4>
         <p>Face à une concurrence de plus en plus vive et pour optimiser leur vente, les fabricants et producteurs sont dans la nécessité d'aller à la rencontre des consommateurs au moment de l'achat.</p>
       </div>
-      <div class="sub-section">
-        <h4>Les animations types</h4>
-        <p>Nos équipes animent vos podiums, manifestations, jeux concours et font la promotion de vos produits. Leurs compétences…</p>
-        <ul>
-          <li>Campagnes promotionnelles Lancements de produits Démonstrations de produits, dégustations</li>
-          <li>Distributions d'échantillons, bons de réduction ou leaflets</li>
-        </ul>
-      </div>
-      <div class="sub-section">
-        <h4>Méthodologie</h4>
-        <p>Notre méthodologie repose sur une analyse approfondie de vos besoins, une sélection rigoureuse du personnel et un suivi constant de la qualité de service.</p>
-      </div>
     `,
   },
   '2': {
     gestion: `
-      <h3>GESTION DE CONTRAT</h3>
-      <p>Nous déléguer l'ensemble des démarches administratives et juridiques liée à la gestion de votre personnel non permanent.</p>
-      <ul>
-        <li>Gestion administrative complète du personnel détaché</li>
-        <li>Établissement et gestion des contrats de mission</li>
-        <li>Déclaration et paiement des charges sociales</li>
-        <li>Gestion de la paie et des bulletins de salaire</li>
-        <li>Respect de la législation du travail et des conventions collectives</li>
-        <li>Suivi médical et formation du personnel</li>
-      </ul>
+      <h3>Gestion de contrat</h3>
+      <p>Nous déléguer l'ensemble des démarches administratives et juridiques liée à la gestion de votre personnel non permanent</p>
     `,
     recrutement: `
-      <h3>RECRUTEMENT</h3>
-      <p>Notre équipe de professionnels vous accompagne dans toutes les étapes de votre processus de recrutement, de la définition du poste à l'intégration du candidat.</p>
-      <ul>
-        <li>Analyse et définition de vos besoins en compétences</li>
-        <li>Sourcing et diffusion des offres d'emploi</li>
-        <li>Préqualification et entretiens des candidats</li>
-        <li>Sélection et présentation des profils adaptés</li>
-        <li>Vérification des références et des compétences</li>
-        <li>Accompagnement à l'intégration du nouveau collaborateur</li>
-      </ul>
+      <h3>Recrutement</h3>
+      <p>OKSER met à votre service toutes ses compétences et son professionnalisme en matière de recrutement pour vous aider à intégrer de nouveaux collaborateurs et à les faire évoluer professionnellement.</p>
     `,
     delegation: `
       <h3>DÉLÉGATION DU PERSONNEL TEMPORAIRE</h3>
@@ -143,9 +112,9 @@ const content = {
     nettoyage: `
       <h3>LA PROPRETE : UN METIER, UNE EXPERTISE</h3>
       <p>Travailler dans un environnement propre, c'est vital pour votre métier. Hygiène et sécurité en entreprise doivent être irréprochables sur votre lieu d'activité. Que ce soit pour l'accueil de votre clientèle, votre production industrielle ou encore pour le travail de vos collaborateurs, nous savons que notre prestation de nettoyage est déterminante. C'est pour ça que nous, nous sommes vos partenaires privilégiés.</p>
-      <ul>
+      <ul class="square-list">
         <li>Nettoyage de bureaux administration et immeuble</li>
-        <li>Nettoyage de locaux, villas, appartements</li>
+        <li>Nettoyage de (locaux, villas, appartements)</li>
         <li>Nettoyage de fin de chantier</li>
         <li>Hygiène 3D</li>
         <li>Désinfection</li>
@@ -165,16 +134,7 @@ const content = {
     `,
     deratisation: `
       <h3>DÉRATISATION ET DÉSINSECTISATION</h3>
-      <p>Nous intervenons rapidement sur les lieux pour effectuer un examen attentif destiné à localiser les abris et les sources de nourriture de manière à poser des appâts de plusieurs types (poison anticoagulant, pièges ou pesticides pour les insectes) et éviter toute réinfestation.</p>
-      <ul>
-        <li>Inspection complète des lieux et identification des nuisibles</li>
-        <li>Pose d'appâts et de pièges adaptés à chaque type de nuisible</li>
-        <li>Traitement par pesticides homologués pour les insectes</li>
-        <li>Désinsectisation des locaux et des espaces infestés</li>
-        <li>Mise en place de mesures préventives contre la réinfestation</li>
-        <li>Suivi régulier et contrôle de l'efficacité des traitements</li>
-      </ul>
-      <p>Notre équipe de professionnels certifiés utilise des produits homologués respectant les normes de sécurité et d'hygiène en vigueur, tout en assurant la protection de l'environnement et la sécurité des occupants des lieux.</p>
+      <p>Nous intervenons rapidement sur les lieux pour effectuer un examen attentif destiné à localiser les abris et les sources de nourriture de manière à poser des appâts de plusieurs types (poison anticoagulant, pièges ou pesticides pour les insectes).</p>
     `,
   },
 }
@@ -182,7 +142,7 @@ const content = {
 // ---- Render banner ----
 const banner = banners[id] || banners['1']
 const bannerEl = document.getElementById('page-banner')
-bannerEl.className = 'page-banner'
+bannerEl.className = 'page-banner banner-gard'
 bannerEl.innerHTML = `<div><h1>${banner.title}</h1></div>`
 
 // ---- Render carousel ----
@@ -190,15 +150,14 @@ const images = carouselImages[id] || carouselImages['1']
 const carouselEl = document.getElementById('gard-carousel')
 carouselEl.className = 'gard-carousel'
 carouselEl.innerHTML = `
-  <button class="carousel-arrow" data-dir="prev">&#9650;</button>
   <div class="carousel-viewport">
+    <button class="carousel-arrow carousel-up" data-dir="prev">&#9650;</button>
     <div class="carousel-track">
       ${images.map(src => `<img src="${src}" alt="Image service" />`).join('')}
     </div>
+    <button class="carousel-arrow carousel-down" data-dir="next">&#9660;</button>
   </div>
-  <button class="carousel-arrow" data-dir="next">&#9660;</button>
 `
-
 // ---- Render tabs ----
 const tabs = tabsConfig[id] || tabsConfig['1']
 const tabsEl = document.getElementById('gard-tabs')
@@ -216,8 +175,8 @@ contentEl.innerHTML = tabs.map((t, i) =>
 ).join('')
 
 // ---- Render sidebars ----
-document.getElementById('left-sidebar').innerHTML = buildLeftSidebar()
-document.getElementById('right-sidebar').innerHTML = buildRightSidebar()
+document.getElementById('left-sidebar').innerHTML = `<div class="col-left">${buildOffresCard()}${buildOkserCard()}</div>`
+document.getElementById('right-sidebar').innerHTML = `<div class="col-right">${buildConnexionCard()}</div>`
 
 // ---- Init interactions ----
 initTabs()
