@@ -103,93 +103,153 @@ ul { list-style: none; }
 .nav a:first-child { border-left: none; }
 .nav a:hover, .nav a.active { color: #333; }
 
-/* ---- Hero slider ---- */
+/* ---- Hero slider (sizes in vw, base 1846px) ---- */
 .hero {
   background: var(--black);
-  height: 295px;
+  height: 20.3vw;
+  min-height: 220px;
   overflow: hidden;
   position: relative;
 }
 .hero-slide {
   position: absolute;
-  top: 0; left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   opacity: 0;
-  transition: opacity 0.8s ease-in-out;
+  transition: opacity 1.5s ease-in-out;
+  pointer-events: none;
 }
 .hero-slide.active { opacity: 1; }
 .hero-slide-bg {
   position: absolute;
-  top: 0; left: 50%;
-  transform: translateX(-50%);
+  top: 0;
+  left: 38vw;
+  width: 40vw;
   height: 100%;
-  width: auto;
   max-width: none;
-  opacity: 1;
+  object-fit: cover;
 }
-.hero-slide::after {
-  content: '';
+.hero-slide.fade-edges .hero-slide-bg {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 25%, #000 75%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 25%, #000 75%, transparent);
+}
+.hero-bar {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(to right, #000 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,0) 75%, #000 100%);
-  pointer-events: none;
-}
-.hero-content {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-}
-.hero-left { position: absolute; top: 20px; left: 0; }
-.hero-right { position: absolute; top: 20px; right: 0; width: 320px; }
-
-.hero-red-bar, .offre-bar {
-  background: var(--red);
-  color: var(--white);
-  font-size: 18px;
-  font-weight: 400;
-  text-align: center;
-  padding: 10px 40px;
-}
-.hero-red-bar { display: inline-block; margin-bottom: 18px; }
-.offre-bar { padding: 10px 20px; }
-
-.hero-list { color: var(--white); font-size: 24px; }
-.hero-list li {
-  padding: 5px 0;
+  top: 0;
+  height: 1.85vw;
+  min-height: 28px;
   display: flex;
   align-items: center;
-  opacity: 0;
-  transform: translateX(-20px);
-  animation: slideInItem 0.5s forwards;
+  justify-content: center;
+  background: var(--red);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.25vw;
+  white-space: nowrap;
+  z-index: 3;
 }
-.hero-list li:nth-child(1) { margin-left: 0; }
-.hero-list li:nth-child(2) { margin-left: 55px; }
-.hero-list li:nth-child(3) { margin-left: 110px; }
-.hero-list li:nth-child(4) { margin-left: 165px; }
+.hero-bar-left { left: 0; width: 26vw; }
+.hero-slide.bar-wide .hero-bar-left { width: 36vw; }
+.hero-bar-right { left: 77vw; width: 23vw; }
+
+.hero-list {
+  position: absolute;
+  top: 6.5vw;
+  left: 1.7vw;
+  max-width: 26vw;
+  z-index: 2;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.65vw;
+  line-height: 2vw;
+  color: var(--white);
+}
+.hero-list li {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2vw;
+  opacity: 0;
+}
 .hero-list li::before {
   content: '\2713';
   flex-shrink: 0;
-  width: 24px; height: 24px;
-  margin-right: 12px;
-  background: var(--red);
+  width: 1.5vw;
+  height: 1.5vw;
+  margin-right: 5px;
+  background: #e00;
+  border-radius: 0.3vw;
   color: var(--white);
-  border-radius: 5px;
-  font-size: 16px;
-  line-height: 24px;
+  font-size: 1.1vw;
+  line-height: 1.5vw;
   text-align: center;
 }
-.hero-list .check { display: none; }
-.hero-slide.active .hero-list li:nth-child(1) { animation-delay: 0.3s; }
-.hero-slide.active .hero-list li:nth-child(2) { animation-delay: 0.8s; }
-.hero-slide.active .hero-list li:nth-child(3) { animation-delay: 1.3s; }
-.hero-slide.active .hero-list li:nth-child(4) { animation-delay: 1.8s; }
-@keyframes slideInItem {
-  to { opacity: 1; transform: translateX(0); }
+.hero-slide.active .hero-list { animation: heroListOut 15s linear both; }
+.hero-slide.active .hero-list li { animation: heroItemIn 1s ease-out both; }
+.hero-slide.active .hero-list li:nth-child(1) { animation-delay: 1.5s; }
+.hero-slide.active .hero-list li:nth-child(2) { animation-delay: 5s; }
+.hero-slide.active .hero-list li:nth-child(3) { animation-delay: 8.5s; }
+@keyframes heroItemIn {
+  from { opacity: 0; color: #888; transform: translateX(3vw); }
+  to { opacity: 1; color: #fff; transform: translateX(0); }
+}
+@keyframes heroListOut {
+  0%, 86% { opacity: 1; }
+  93.3%, 100% { opacity: 0; }
 }
 
-/* Offre cards (hero + sidebar) */
-.offre-card, .offre-item {
+/* Offre card (independent of slides) */
+.hero-offre {
+  position: absolute;
+  top: 1.85vw;
+  left: 77vw;
+  width: 23vw;
+  bottom: 0;
+  overflow: hidden;
+  z-index: 2;
+}
+.hero-offre-card {
+  position: absolute;
+  left: 1.5vw;
+  width: 20vw;
+  top: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  background: #ccc;
+  border-radius: 6px;
+  padding: 1vw 0;
+  color: #000;
+  animation: heroOffreRise 14s linear infinite;
+}
+.hero-offre-card .date-badge {
+  position: absolute;
+  top: -0.7vw;
+  left: -0.4vw;
+  background: #8b0000;
+  color: var(--white);
+  font-size: 0.7vw;
+  padding: 0.15vw 0.6vw;
+  border-radius: 3px;
+}
+.hero-offre-card .offre-title,
+.hero-offre-card .offre-location {
+  font-size: 0.85vw;
+  line-height: 1.3;
+  text-align: center;
+  padding: 0 0.5vw;
+}
+.hero-offre-card .offre-location {
+  border-left: 1px solid #888;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@keyframes heroOffreRise {
+  from { top: 100%; }
+  to { top: -8vw; }
+}
+
+/* Offre card (sidebar) */
+.offre-item {
   position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -199,7 +259,7 @@ ul { list-style: none; }
   margin: 24px 10px 10px;
   padding: 10px 0;
 }
-.offre-card .date-badge, .offre-item .date-badge {
+.offre-item .date-badge {
   position: absolute;
   top: -12px; left: 10px;
   background: #8b0017;
@@ -209,7 +269,7 @@ ul { list-style: none; }
   padding: 3px 12px;
   border-radius: 12px;
 }
-.offre-card .offre-title, .offre-item .offre-title {
+.offre-item .offre-title {
   font-size: 11px;
   font-weight: 500;
   color: var(--dark-gray);
@@ -217,7 +277,7 @@ ul { list-style: none; }
   text-align: center;
   padding: 0 8px;
 }
-.offre-card .offre-location, .offre-item .offre-location {
+.offre-item .offre-location {
   font-size: 11px;
   color: var(--dark-gray);
   text-align: center;
@@ -227,14 +287,6 @@ ul { list-style: none; }
   display: flex;
   align-items: center;
   justify-content: center;
-}
-.hero-right .offre-card {
-  margin: 20px 0 0;
-  animation: riseUp 1.2s ease-out both;
-}
-@keyframes riseUp {
-  from { transform: translateY(160px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
 }
 
 /* ---- Section title ---- */

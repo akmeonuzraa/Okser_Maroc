@@ -150,9 +150,8 @@ export function initHeroSlider() {
     slides[current].classList.remove('active');
     current = (current + 1) % slides.length;
     slides[current].classList.add('active');
-  }, 5000);
+  }, 15000);
 }
-
 export function initTabs() {
   const tabs = document.querySelectorAll('.gard-tab');
   const panels = document.querySelectorAll('.tab-panel');
