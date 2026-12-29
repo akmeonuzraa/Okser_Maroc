@@ -1,0 +1,11 @@
+import { z } from 'zod';
+
+/** Admin sign-in — validated in the browser AND re-checked server-side. */
+export const loginSchema = z.object({
+  email: z.email('Adresse e-mail invalide.'),
+  password: z
+    .string()
+    .min(8, 'Le mot de passe doit contenir au moins 8 caractères.'),
+});
+
+export type LoginInput = z.infer<typeof loginSchema>;

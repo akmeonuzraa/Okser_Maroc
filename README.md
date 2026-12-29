@@ -69,27 +69,66 @@ npm run typecheck   # tsc --noEmit
 
 ## Roadmap (build order)
 
-1. **Port the current pages with the same look** — done.
-2. **Database and admin login** — Supabase project, schema, Supabase Auth
-   (single admin account, public sign-up disabled).
+1. **Port the current pages with the same look** — ✅ done.
+2. **Database and admin login** — ✅ done (code complete, activates when you
+   add Supabase keys; runs in mock mode until then).
 3. **Job ads and the application form** — offers from the database, Zod
    validation checked on the server, CV upload to a private storage bucket.
 4. **Admin dashboard and image manager** — accept/decline applications,
    CRUD for offers, image manager (public bucket).
 5. **Test access rules, then check the Vercel preview before merging.**
 
+## Step 2 — Supabase setup (when you are ready)
+
+The site runs **today without any keys** (mock mode). To switch to the real
+database, auth and storage:
+
+1. Create a project at <https://supabase.com>.
+2. **SQL Editor → New query** → paste the whole of
+   `supabase/migrations/0001_init.sql` → **Run**.
+   It creates `profiles`, `job_offers`, `applications`, `messages`, the two
+   storage buckets (`site-images` public, `cvs` private) and all Row Level
+   Security policies.
+3. **Authentication → Users → Add user** → create the admin account
+   (email + password, *Auto Confirm User* ON — public sign-up is disabled).
+4. In the SQL Editor run:
+   ```sql
+   select public.make_admin('admin@okser-maroc.com');
+   ```
+5. Copy `supabase/migrations` … no: copy **Project Settings → API** values
+   into `.env.local` (see `.env.example`):
+
+   ```bash
+   NEXT_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ...
+   SUPABASE_SERVICE_ROLE_KEY=eyJ...      # server only, never NEXT_PUBLIC_
+   ```
+6. `npm run build` (Next.js inlines `NEXT_PUBLIC_*` at build time).
+
+### Mock mode (default, no keys)
+
+- Admin login: `admin@okser-maroc.com` / `okser-admin-dev`
+- Override with `MOCK_ADMIN_EMAIL` / `MOCK_ADMIN_PASSWORD` in `.env.local`.
+- The admin bar shows a **“mode démo”** badge whenever mock mode is active.
+- Mock sessions are stateless cookies for preview only — Supabase Auth
+  (signed, httpOnly, server-verified) replaces them as soon as keys exist.
+
+### Access rules already in place
+
+| Check | Result |
+| --- | --- |
+| `/admin`, `/admin/offres`, `/admin/images` without session | `307 → /admin/login` |
+| `/admin/login` reachable (and bounces to `/admin` when signed in) | ✅ |
+| Login with correct password (server action + Zod) | `303 → /admin` + cookie |
+| Login with wrong password | error shown, **no** session issued |
+| Logout | `303 → /admin/login`, cookie cleared |
+| Public pages | unaffected |
+
 ## Environment variables
 
-Nothing is required to run the site today (mock data layer). The Supabase
-step will add a `.env.local` with at least:
-
-```bash
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_ANON_KEY=
-SUPABASE_SERVICE_ROLE_KEY=
-```
-
-`.env*` files are gitignored; only `.env.example` may be committed.
+`.env.example` lists every variable. Nothing is required to run the site —
+it starts in mock mode. See “Step 2 — Supabase setup” above for the real
+values. `.env*` files are gitignored; only `.env.example` may be committed.
 
 ## Company contact
 

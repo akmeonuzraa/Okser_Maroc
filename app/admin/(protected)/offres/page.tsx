@@ -10,15 +10,19 @@ export default function AdminOffresPage() {
     <main>
       <div className="page-banner">
         <div>
-          <h1>Administration — Offres</h1>
+          <h1>Offres d&apos;emploi</h1>
         </div>
       </div>
 
       <div className="container">
         <div style={{ padding: '25px 0 40px' }}>
+          <div className="admin-notice">
+            Étape 4 : créer, modifier et supprimer des offres (table{' '}
+            <code>job_offers</code>).
+          </div>
           <p>
-            Créer, modifier et supprimer des offres d&apos;emploi.
-            Construction à l&apos;étape 4.
+            Les offres publiées apparaissent sur <code>/offres</code> et dans
+            le panneau « Derniers Offres » du site public.
           </p>
         </div>
       </div>
