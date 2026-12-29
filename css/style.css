@@ -371,11 +371,11 @@ ul { list-style: none; }
   text-align: center;
   overflow: hidden;
 }
-.banner-gard { background: url(/images/banner-gard.jpg) center/cover; }
-.banner-presentation { background: url(/images/banner-presentation.jpg) center/cover; }
-.banner-candidat { background: url(/images/candidat-banner.jpg) center/cover; }
-.banner-entreprise { background: url(/images/entreprise-banner.jpg) center/cover; }
-.banner-contact { background: url(/images/contact-banner.jpg) center/cover; }
+.banner-gard { background: url(/images/hero-slide1.svg) center/cover; }
+.banner-presentation { background: url(/images/hero-slide3.svg) center/cover; }
+.banner-candidat { background: url(/images/candidat-banner.svg) center/cover; }
+.banner-entreprise { background: url(/images/entreprise-banner.svg) center/cover; }
+.banner-contact { background: url(/images/contact-banner.svg) center/cover; }
 .page-banner h1 {
   position: relative;
   z-index: 2;
@@ -894,9 +894,24 @@ ul { list-style: none; }
 .footer-copyright a { color: #5bc0de; }
 .footer-copyright a:hover { text-decoration: underline; }
 
+/* ---- Contact page layout (was inline styles in contact.html) ---- */
+.contact-layout {
+  display: flex;
+  gap: 20px;
+  padding: 25px 0 40px;
+  align-items: flex-start;
+}
+.contact-main { flex: 1; min-width: 0; }
+.contact-side { width: 340px; flex-shrink: 0; }
+.contact-company {
+  color: var(--red);
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
 /* ---- Responsive ---- */
-@media (max-width: 991px) {
-  .layout-3col { flex-direction: column; }
+@media (max-width: 991px) {  .layout-3col { flex-direction: column; }
   .col-left, .col-right { width: 100%; }
   .col-left { display: flex; gap: 20px; flex-wrap: wrap; }
   .col-left .sidebar-card { flex: 1; min-width: 250px; }
@@ -909,6 +924,6 @@ ul { list-style: none; }
   .form-row-2 { flex-direction: column; }
   .col-left { flex-direction: column; }
   .contact-layout { flex-direction: column !important; }
-  .contact-right-col { width: 100% !important; }
+  .contact-side { width: 100% !important; }
   .contact-info-row { flex-direction: column; }
 }

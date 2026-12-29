@@ -1,24 +1,31 @@
 ﻿# OKSER Maroc
 
-A French-language website for **OKSER Maroc**, presenting the company’s services and giving candidates and businesses a place to learn more and get in touch. The site is built as a lightweight, multi-page frontend with Vite.
+A French-language website for **OKSER Maroc**, presenting the company’s services and giving candidates and businesses a place to learn more and get in touch.
 
-## Explore the site
+The site is a **Next.js (App Router) + TypeScript** application, originally ported from a static Vite site with an identical look. It is designed to be hosted on **Vercel**, with **Supabase** providing PostgreSQL, authentication and file storage.
 
-- **Accueil** (`index.html`) — overview of the company, featured services and job opportunities.
-- **Présentation** (`presentation.html`) — company introduction.
-- **Espace Candidat** (`candidat.html`) — candidate information and resources.
-- **Espace Entreprise** (`entreprise.html`) — services and information for businesses.
-- **Services** (`gard.html`) — detailed service pages. Select a service with the `id` query parameter:
-  - `gard.html?id=1` — Gardiennage et surveillance
-  - `gard.html?id=2` — Recrutement et mise à disposition du personnel
-  - `gard.html?id=3` — Externalisation des tâches et services
-- **Contact** (`contact.html`) — contact information and enquiry page.
+## Routes
+
+| Route | Purpose |
+| --- | --- |
+| `/` | Accueil — hero slider, services, job offer |
+| `/presentation` | Company presentation |
+| `/candidat` | Espace Candidat — application form |
+| `/entreprise` | Espace Entreprise — enquiry form |
+| `/gard?id=1\|2\|3` | Service details (gardiennage, recrutement, externalisation) |
+| `/contact` | Contact details, map, enquiry form |
+| `/offres` | Published job ads |
+| `/offres/[id]` | Ad details + apply form |
+| `/admin/login` | Admin sign-in (Supabase Auth) |
+| `/admin` | Applications: accept / decline |
+| `/admin/offres` | Create, edit, delete ads |
+| `/admin/images` | Add, replace, delete pictures |
 
 ## Getting started
 
 ### Requirements
 
-- Node.js (compatible with the Vite version in `package.json`)
+- Node.js 20+ (Node 24 recommended)
 - npm
 
 ### Install and run locally
@@ -28,52 +35,65 @@ npm install
 npm run dev
 ```
 
-Vite prints the local development URL in the terminal. Open it in a browser to explore the site.
+Vite is gone — `npm run dev` starts the Next.js dev server and prints the local URL.
 
-### Production build
-
-```bash
-npm run build
-```
-
-The generated production site is written to `dist/`.
-
-### Preview the production build
+### Other scripts
 
 ```bash
-npm run preview
+npm run build       # production build
+npm run start       # serve the production build
+npm run typecheck   # tsc --noEmit
 ```
 
 ## Project structure
 
 ```text
 .
-├── index.html             # Home page
-├── presentation.html      # Company presentation
-├── candidat.html          # Candidate area
-├── entreprise.html        # Business area
-├── gard.html              # Service details (selected by query parameter)
-├── contact.html           # Contact page
-├── css/
-│   └── style.css          # Shared site styles
-├── js/
-│   ├── layout.js          # Shared header, footer and reusable sections
-│   └── pages/              # Page-specific rendering and behavior
-├── public/
-│   └── images/            # Logos, banners and service imagery
-├── vite.config.js         # Vite multi-page build configuration
+├── app/                     # App Router routes (one folder per route)
+│   ├── layout.tsx           # Root layout: header, footer, global CSS
+│   ├── page.tsx             # Accueil
+│   ├── presentation/ candidat/ entreprise/ gard/ contact/
+│   ├── offres/              # Job ads (list + [id] detail)
+│   └── admin/               # login, applications, offres, images
+├── components/              # site-header, site-footer, sidebar-cards,
+│                            # hero, service-viewer, captcha-field
+├── lib/                     # Data layer (mock today, Supabase next)
+│   ├── offers.ts            # Job offers (getOffers / getOffer)
+│   └── services.ts          # Service pages content (tabs, copy, images)
+├── css/style.css            # Global stylesheet (ported from the Vite site)
+├── public/images/           # Logos, banners and service imagery
+├── next.config.ts
+├── tsconfig.json
 └── package.json
 ```
 
-## Making changes
+## Roadmap (build order)
 
-Each page is a Vite entry point. Shared visual styles live in `css/style.css`, while reusable layout elements are assembled in `js/layout.js`. Page-specific scripts are in `js/pages/`. Images and other static assets belong in `public/` and can be referenced from the site root, for example `/images/logo-okser.jpeg`.
+1. **Port the current pages with the same look** — done.
+2. **Database and admin login** — Supabase project, schema, Supabase Auth
+   (single admin account, public sign-up disabled).
+3. **Job ads and the application form** — offers from the database, Zod
+   validation checked on the server, CV upload to a private storage bucket.
+4. **Admin dashboard and image manager** — accept/decline applications,
+   CRUD for offers, image manager (public bucket).
+5. **Test access rules, then check the Vercel preview before merging.**
 
-When adding a new HTML page, add it to the `input` map in `vite.config.js` so it is included in production builds.
+## Environment variables
+
+Nothing is required to run the site today (mock data layer). The Supabase
+step will add a `.env.local` with at least:
+
+```bash
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+```
+
+`.env*` files are gitignored; only `.env.example` may be committed.
 
 ## Company contact
 
-**OKSER Maroc**  
-5, Imm LAHRACH, Bd Mohamed VI, Aït Melloul, Agadir, Maroc  
-+212 528-837555 · +212 662-086277  
+**OKSER Maroc**
+5, Imm LAHRACH, Bd Mohamed VI, Aït Melloul, Agadir, Maroc
++212 528-837555 · +212 662-086277
 abdelkabir.amoura@okser-maroc.com

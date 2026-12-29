@@ -1,25 +1,34 @@
-import { injectLayout, buildOffresCard, buildOkserCard, buildConnexionCard, initTabs, initCarousel, getQueryParam } from '../layout.js'
+/**
+ * Service pages data (ported from the original js/pages/gard.js).
+ *
+ * Everything here is static, first-party content — the HTML strings are
+ * rendered with dangerouslySetInnerHTML in <ServiceViewer /> and must NEVER
+ * contain user-supplied data.
+ */
 
-injectLayout('')
+export type ServiceId = '1' | '2' | '3';
 
-const id = getQueryParam('id') || '1'
+export type ServiceTabs = Array<{ id: string; label: string }>;
 
-// ---- Banner config ----
-const banners = {
-  '1': { title: 'Gardiennage et Surveillance', lines: 1 },
-  '2': { title: 'Recrutement et mise à disposition<br>du personnel', lines: 2 },
-  '3': { title: 'Externalisation des taches et services', lines: 1 },
-}
+export const banners: Record<ServiceId, { titleLines: string[] }> = {
+  '1': {
+    titleLines: ['Gardiennage et Surveillance'],
+  },
+  '2': {
+    titleLines: ['Recrutement et mise à disposition', 'du personnel'],
+  },
+  '3': {
+    titleLines: ['Externalisation des taches et services'],
+  },
+};
 
-// ---- Carousel images ----
-const carouselImages = {
+export const carouselImages: Record<ServiceId, string[]> = {
   '1': ['/images/gard1-a.svg', '/images/gard1-b.svg'],
   '2': ['/images/gard2-a.svg', '/images/gard2-b.svg'],
   '3': ['/images/gard3-a.svg', '/images/gard3-b.svg', '/images/gard3-c.svg'],
-}
+};
 
-// ---- Tabs config ----
-const tabsConfig = {
+export const tabsConfig: Record<ServiceId, ServiceTabs> = {
   '1': [
     { id: 'surveillance', label: 'Gardiennage et Surveillance' },
     { id: 'accueil', label: 'Accueil / Animation' },
@@ -34,10 +43,12 @@ const tabsConfig = {
     { id: 'jardinage', label: 'Jardinage' },
     { id: 'deratisation', label: 'Dératisation et désinsectisation' },
   ],
-}
+};
 
-// ---- Content for each tab ----
-const content = {
+export const serviceContent: Record<
+  ServiceId,
+  Record<string, string>
+> = {
   '1': {
     surveillance: `
       <h3>SURVEILLANCE ET CONTROLE D'ACCES</h3>
@@ -79,7 +90,7 @@ const content = {
           <li>Réception et redistribution des fax Gestion des courses Réservation de voitures de location, des taxis, hôtels</li>
           <li>Bureautique d'accueil (Windows, Word, Excel, Internet) Gestion des salles de réunion</li>
         </ul>
-        <p>OKSER vous garanti un contact excellent de façon suivie et dès la première rencontre.</p>
+        <p>OKSER vous garantit un contact excellent de façon suivie et dès la première rencontre.</p>
       </div>
       <div class="sub-section">
         <h4>Animation et Promotion des Ventes</h4>
@@ -137,47 +148,19 @@ const content = {
       <p>Nous intervenons rapidement sur les lieux pour effectuer un examen attentif destiné à localiser les abris et les sources de nourriture de manière à poser des appâts de plusieurs types (poison anticoagulant, pièges ou pesticides pour les insectes).</p>
     `,
   },
+};
+
+/** Page titles used for <title> / <h1> on /gard */
+export const serviceTitles: Record<ServiceId, string> = {
+  '1': 'Gardiennage et Surveillance',
+  '2': 'Recrutement et mise à disposition du personnel',
+  '3': 'Externalisation des taches et services',
+};
+
+/** Normalises the ?id= query parameter to a known ServiceId (default '1'). */
+export function normalizeServiceId(
+  raw: string | string[] | undefined,
+): ServiceId {
+  const value = Array.isArray(raw) ? raw[0] : raw;
+  return value === '2' || value === '3' ? value : '1';
 }
-
-// ---- Render banner ----
-const banner = banners[id] || banners['1']
-const bannerEl = document.getElementById('page-banner')
-bannerEl.className = 'page-banner banner-gard'
-bannerEl.innerHTML = `<div><h1>${banner.title}</h1></div>`
-
-// ---- Render carousel ----
-const images = carouselImages[id] || carouselImages['1']
-const carouselEl = document.getElementById('gard-carousel')
-carouselEl.className = 'gard-carousel'
-carouselEl.innerHTML = `
-  <div class="carousel-viewport">
-    <button class="carousel-arrow carousel-up" data-dir="prev">&#9650;</button>
-    <div class="carousel-track">
-      ${images.map(src => `<img src="${src}" alt="Image service" />`).join('')}
-    </div>
-    <button class="carousel-arrow carousel-down" data-dir="next">&#9660;</button>
-  </div>
-`
-// ---- Render tabs ----
-const tabs = tabsConfig[id] || tabsConfig['1']
-const tabsEl = document.getElementById('gard-tabs')
-tabsEl.className = 'gard-tabs'
-tabsEl.innerHTML = tabs.map((t, i) =>
-  `<div class="gard-tab ${i === 0 ? 'active' : ''}" data-tab="${t.id}">${t.label}</div>`
-).join('')
-
-// ---- Render content panels ----
-const contentEl = document.getElementById('gard-content')
-contentEl.className = 'gard-content'
-const pageContent = content[id] || content['1']
-contentEl.innerHTML = tabs.map((t, i) =>
-  `<div class="tab-panel ${i === 0 ? 'active' : ''}" id="tab-${t.id}">${pageContent[t.id] || ''}</div>`
-).join('')
-
-// ---- Render sidebars ----
-document.getElementById('left-sidebar').innerHTML = `<div class="col-left">${buildOffresCard()}${buildOkserCard()}</div>`
-document.getElementById('right-sidebar').innerHTML = `<div class="col-right">${buildConnexionCard()}</div>`
-
-// ---- Init interactions ----
-initTabs()
-initCarousel()
