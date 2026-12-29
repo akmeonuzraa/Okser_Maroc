@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Hero from '@/components/hero';
+import { getOffers } from '@/lib/offers';
 
 export const metadata: Metadata = {
   // The root layout's title template only applies to child segments, so the
@@ -34,10 +35,13 @@ const services = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const offers = await getOffers();
+  const offer = offers[0] ?? null;
+
   return (
     <main>
-      <Hero />
+      <Hero offer={offer} />
 
       <div className="container">
         <h2 className="section-title">Nos Services</h2>

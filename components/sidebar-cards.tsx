@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { mockOffers } from '@/lib/offers';
+import { getOffers } from '@/lib/offers';
 
 const ICO = {
   home: (
@@ -106,8 +106,11 @@ export function ConnexionCard() {
 }
 
 /** Latest job offers sidebar card (was: buildOffresCard) */
-export function OffresCard() {
-  const offer = mockOffers[0];
+export async function OffresCard() {
+  const offers = await getOffers();
+  const offer = offers[0];
+  if (!offer) return null;
+
   return (
     <div className="sidebar-card">
       <div className="sidebar-card-header">Derniers Offres</div>

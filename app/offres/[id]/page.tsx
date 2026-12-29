@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import ApplyForm from '@/components/apply-form';
 import { LeftSidebar, RightSidebar } from '@/components/sidebar-cards';
 import { getOffer } from '@/lib/offers';
 
@@ -10,7 +11,7 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const offer = getOffer(id);
+  const offer = await getOffer(id);
   return {
     title: offer ? offer.title : 'Offre introuvable',
     description: offer ? offer.description : undefined,
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function OffreDetailPage({ params }: Props) {
   const { id } = await params;
-  const offer = getOffer(id);
+  const offer = await getOffer(id);
   if (!offer) notFound();
 
   return (
@@ -45,12 +46,12 @@ export default async function OffreDetailPage({ params }: Props) {
               <p>{offer.description}</p>
             </div>
 
-            {/* Application form is added in step 3 (with Zod validation). */}
-            <div className="form-section">
-              <div className="form-section-title">Postuler à cette offre</div>
-              <p className="form-intro">
-                Le formulaire de candidature sera disponible très prochainement.
-              </p>
+            <h3 className="form-title-main" style={{ marginTop: 24 }}>
+              Postuler à cette offre
+            </h3>
+            <ApplyForm offerId={offer.id} offerTitle={offer.title} />
+
+            <div style={{ padding: '0 0 30px' }}>
               <Link href="/offres" className="btn-plus">
                 &#9666; Retour aux offres
               </Link>

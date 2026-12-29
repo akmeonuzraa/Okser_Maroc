@@ -928,6 +928,38 @@ ul { list-style: none; }
 }
 .form-hint code { color: #555; background: #f4f4f4; padding: 0 4px; }
 
+.field-error {
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 5px;
+}
+.field-hint {
+  color: #999;
+  font-size: 11px;
+  display: block;
+  margin-top: 4px;
+}
+.form-success {
+  background: #e9f7ec;
+  border: 1px solid #a8dfb6;
+  color: #1c6b32;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+/* Honeypot: off-screen, not display:none (bots skip hidden fields) */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .admin-bar {
   display: flex;
   align-items: center;

@@ -1,9 +1,13 @@
 /**
- * Mock data layer.
+ * Job offers data layer.
  *
- * Step 2/3 replaces the body of these getters with Supabase queries
- * (same signatures, so the components do not change).
+ * Reads from Supabase when configured, otherwise falls back to the mock
+ * list carried over from the original static site — so /offres works today
+ * and switches to the database with no component changes.
  */
+import { z } from 'zod';
+import { hasSupabaseConfig } from '@/lib/supabase/config';
+import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 export type JobOffer = {
   id: string;
@@ -29,12 +33,95 @@ export const mockOffers: JobOffer[] = [
   },
 ];
 
-/** All published offers (public list at /offres). */
-export function getOffers(): JobOffer[] {
+const offerRow = z.object({
+  id: z.string(),
+  title: z.string(),
+  location: z.string().nullable().optional(),
+  description: z.string().nullable().optional(),
+  status: z.string(),
+  published_at: z.string().nullable().optional(),
+  created_at: z.string().nullable().optional(),
+});
+
+function formatDate(value: string | null | undefined): string {
+  if (!value) return '';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+  const dd = String(date.getDate()).padStart(2, '0');
+  const mm = String(date.getMonth() + 1).padStart(2, '0');
+  return `${dd}/${mm}/${date.getFullYear()}`;
+}
+
+function mockOpenOffers(): JobOffer[] {
   return mockOffers.filter((o) => o.status === 'open');
 }
 
+/** All published offers (public list at /offres). */
+export async function getOffers(): Promise<JobOffer[]> {
+  if (!hasSupabaseConfig) return mockOpenOffers();
+
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return mockOpenOffers();
+
+  const { data, error } = await supabase
+    .from('job_offers')
+    .select('id, title, location, description, status, published_at, created_at')
+    .eq('status', 'open')
+    .order('published_at', { ascending: false, nullsFirst: false });
+
+  if (error || !data) {
+    // Keep the site working if the database is unreachable.
+    console.error('[offers] supabase query failed:', error?.message);
+    return mockOpenOffers();
+  }
+
+  const offers: JobOffer[] = [];
+  for (const row of data) {
+    const parsed = offerRow.safeParse(row);
+    if (!parsed.success) continue;
+    const r = parsed.data;
+    offers.push({
+      id: r.id,
+      title: r.title,
+      location: r.location ?? 'Agadir et région',
+      description: r.description ?? '',
+      date: formatDate(r.published_at ?? r.created_at),
+      status: r.status === 'open' ? 'open' : r.status === 'closed' ? 'closed' : 'draft',
+    });
+  }
+  return offers;
+}
+
 /** Single offer by id, or undefined. */
-export function getOffer(id: string): JobOffer | undefined {
-  return mockOffers.find((o) => o.id === id);
+export async function getOffer(id: string): Promise<JobOffer | undefined> {
+  if (!hasSupabaseConfig) return mockOffers.find((o) => o.id === id);
+
+  // UUIDs only — rejects mock ids like "1" before they reach Postgres.
+  if (!z.uuid().safeParse(id).success) return undefined;
+
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return mockOffers.find((o) => o.id === id);
+
+  const { data, error } = await supabase
+    .from('job_offers')
+    .select('id, title, location, description, status, published_at, created_at')
+    .eq('id', id)
+    .maybeSingle();
+
+  if (error || !data) {
+    if (error) console.error('[offers] supabase query failed:', error.message);
+    return undefined;
+  }
+
+  const parsed = offerRow.safeParse(data);
+  if (!parsed.success) return undefined;
+  const r = parsed.data;
+  return {
+    id: r.id,
+    title: r.title,
+    location: r.location ?? 'Agadir et région',
+    description: r.description ?? '',
+    date: formatDate(r.published_at ?? r.created_at),
+    status: r.status === 'open' ? 'open' : r.status === 'closed' ? 'closed' : 'draft',
+  };
 }

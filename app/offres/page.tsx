@@ -8,8 +8,8 @@ export const metadata: Metadata = {
     "Offres d'emploi publiées par OKSER MAROC à Agadir et en région.",
 };
 
-export default function OffresPage() {
-  const offers = getOffers();
+export default async function OffresPage() {
+  const offers = await getOffers();
 
   return (
     <main>
@@ -29,7 +29,11 @@ export default function OffresPage() {
         ) : (
           <div style={{ padding: '25px 0 40px' }}>
             {offers.map((o) => (
-              <div key={o.id} className="offre-item" style={{ marginBottom: 20 }}>
+              <div
+                key={o.id}
+                className="offre-item"
+                style={{ marginBottom: 20 }}
+              >
                 <span className="date-badge">{o.date}</span>
                 <div className="offre-title">{o.title}</div>
                 <div className="offre-location">{o.location}</div>

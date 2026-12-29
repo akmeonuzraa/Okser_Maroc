@@ -2,17 +2,19 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { mockOffers } from '@/lib/offers';
+import type { JobOffer } from '@/lib/offers';
 
 const SLIDE_INTERVAL_MS = 15000;
 
 /**
  * Home page hero: 3 cross-fading service slides + job offer card.
  * Ported from index.html + initHeroSlider (js/layout.js).
+ *
+ * The offer is passed in from the server (page.tsx) because client
+ * components cannot query the database.
  */
-export default function Hero() {
+export default function Hero({ offer }: { offer: JobOffer | null }) {
   const [current, setCurrent] = useState(0);
-  const offer = mockOffers[0];
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -76,20 +78,18 @@ export default function Hero() {
         </ul>
       </div>
 
-      <Link href="/offres" className="hero-bar hero-bar-right">
-        Offres D&apos;emploi
-      </Link>
-      <div className="hero-offre">
-        <div className="hero-offre-card">
-          <span className="date-badge">{offer.date}</span>
-          <div className="offre-title">
-            Relations clients /<br />
-            Chargé de relations clientèle /<br />
-            Services aux Entreprises
-          </div>
-          <div className="offre-location">{offer.location}</div>
-        </div>
+      <div className="hero-bar hero-bar-right">
+        <Link href="/offres">Offres D&apos;emploi</Link>
       </div>
+      {offer && (
+        <div className="hero-offre">
+          <div className="hero-offre-card">
+            <span className="date-badge">{offer.date}</span>
+            <div className="offre-title">{offer.title}</div>
+            <div className="offre-location">{offer.location}</div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
