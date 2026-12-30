@@ -57,17 +57,20 @@ npm run typecheck   # tsc --noEmit
 │   └── admin/               # login, applications, offres, images
 ├── components/              # site-header, site-footer, sidebar-cards,
 │   │                        # hero, service-viewer, captcha-field,
-│   │                        # apply-form, admin/login-form
+│   │                        # apply-form, admin/login-form,
+│   │                        # admin/offers-admin, admin/applications-table,
+│   │                        # admin/image-manager
 ├── lib/
-│   ├── offers.ts            # Job offers (Supabase + mock fallback)
+│   ├── offers.ts            # Job offers (Supabase + mock fallback + admin CRUD)
 │   ├── services.ts          # Service pages content (tabs, copy, images)
-│   ├── applications.ts      # Store/list applications (upload + insert)
+│   ├── applications.ts      # Store/list applications, status, signed URLs
+│   ├── images.ts            # site-images bucket + banner overrides
 │   ├── files.ts             # Upload validation (size, MIME, safe names)
 │   ├── rate-limit.ts        # Sliding window + Supabase RPC
 │   ├── auth/                # Session, Zod login schema, server actions
-│   ├── actions/             # Server actions (apply, login, logout)
+│   ├── actions/             # Server actions (apply, login/logout, admin)
 │   ├── schemas/             # Shared Zod schemas (browser + server)
-│   └── supabase/            # config / server / browser clients
+│   └── supabase/            # config / server / browser / public clients
 ├── supabase/migrations/     # 0001_init.sql, 0002_rate_limit.sql
 ├── css/style.css            # Global stylesheet (ported from the Vite site)
 ├── public/images/           # Logos, banners and service imagery
@@ -83,9 +86,58 @@ npm run typecheck   # tsc --noEmit
    add Supabase keys; runs in mock mode until then).
 3. **Job ads and the application form** — ✅ done (database-backed with mock
    fallback, shared Zod validation, CV upload, rate limiting).
-4. **Admin dashboard and image manager** — accept/decline applications,
-   CRUD for offers, image manager (public bucket).
+4. **Admin dashboard and image manager** — ✅ done (applications table with
+   accept/decline, offers CRUD, image manager with banner overrides).
 5. **Test access rules, then check the Vercel preview before merging.**
+
+## Step 4 — Admin dashboard and image manager
+
+Everything below sits behind `requireAdmin()` **in the page layout and again
+in every Server Action** (`lib/actions/admin.ts`), with RLS as a third,
+independent gate once Supabase is configured.
+
+- **Applications dashboard** (`/admin`, `components/admin/applications-table.tsx`):
+  all submissions newest-first with status badges (Nouvelle / Acceptée /
+  Refusée), the offer they answer to, and **Accepter / Refuser / Annuler**
+  buttons wired to `setApplicationStatusAction`. CVs come from the *private*
+  bucket through **short-lived signed URLs** (15 min) — in mock mode the row
+  shows the file name instead, since nothing was stored.
+- **Offers CRUD** (`/admin/offres`, `components/admin/offers-admin.tsx`):
+  create/edit form (shared `offerSchema` validated in the browser *and* in
+  the action), delete with confirmation, status badges and counts for all
+  three statuses. Public visibility: only `open` offers appear on `/offres`;
+  a draft or closed offer returns `404` on `/offres/[id]`. The public date
+  badge is stamped on first publication and stays stable across edits.
+- **Image manager** (`/admin/images`, `components/admin/image-manager.tsx`):
+  uploads to the public `site-images` bucket (JPEG/PNG/WEBP/GIF/SVG, 4 MB —
+  under Vercel’s 4.5 MB request-body cap). Sending a file with an existing
+  name **replaces** it (storage upsert / mock overwrite). A file named
+  `banner-contact.svg`, `banner-presentation.svg`, `banner-candidat.svg`,
+  `banner-entreprise.svg` or `banner-gard.svg` **replaces the background of
+  the matching public page banner** — the tile gets a blue badge naming the
+  page it controls, and uploads/deletes revalidate the site so the change is
+  visible immediately. Mock mode keeps images in memory as data URLs so the
+  whole flow is exercisable in a preview without keys.
+- **Demo data**: mock mode seeds 3 applications (new/accepted/declined) and
+  3 offers (open/draft/closed) so every state is visible on first login.
+
+### Step 4 test matrix (73 checks, `next start` + HTTP)
+
+| Check | Result |
+| --- | --- |
+| Public pages + apply form regression | ✅ 200 |
+| Draft / closed / unknown offer detail | `404` |
+| Anonymous GET on the 3 admin pages | `307 → /admin/login` |
+| Login → dashboard, nav, stats, seeded rows | ✅ |
+| Offers: create → visible on `/offres` | ✅ |
+| Offers: edit → draft → hidden from `/offres`, detail `404` | ✅ |
+| Offers: delete → gone from admin list and `/offres` | ✅ |
+| Applications: accept row 1, decline row 2, row 3 untouched | ✅ |
+| Images: upload `banner-contact.svg` → badge + `/contact` background overridden | ✅ |
+| Images: other page banners untouched | ✅ |
+| Images: delete → grid empty, `/contact` reverts to CSS background | ✅ |
+| Anonymous POST of an admin action | `303 → /admin/login`, nothing created |
+| Logout → guard re-engages | `303`, then `307` |
 
 ## Step 3 — Job ads and application form
 
@@ -98,7 +150,8 @@ npm run typecheck   # tsc --noEmit
   instant inline errors and **again in the server action** — the client is
   never trusted. Unknown offer ids return `404`.
 - **Uploads** (`lib/files.ts`, `lib/applications.ts`): CV required
-  (PDF/Word, 5 MB), photo optional (JPEG/PNG/WEBP, 2 MB). With Supabase,
+  (PDF/Word, 4 MB — under Vercel’s request-body cap), photo optional
+  (JPEG/PNG/WEBP, 2 MB). With Supabase,
   files go to the **private `cvs` bucket** (never publicly readable) and the
   row is inserted with RLS allowing anonymous submissions.
 - **Abuse protection** (`lib/rate-limit.ts`): honeypot field (bots get a

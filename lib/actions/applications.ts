@@ -3,7 +3,8 @@
 import { storeApplication } from '@/lib/applications';
 import { validateFiles } from '@/lib/files';
 import { checkApplicationRateLimit } from '@/lib/rate-limit';
-import { applicationSchema, fieldErrors } from '@/lib/schemas/application';
+import { applicationSchema } from '@/lib/schemas/application';
+import { fieldErrors } from '@/lib/schemas/common';
 
 export type ApplyState = {
   ok: boolean;

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import CaptchaField from '@/components/captcha-field';
+import { bannerBackground } from '@/lib/images';
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -7,10 +8,15 @@ export const metadata: Metadata = {
     "Contactez OKSER MAROC : 5, Imm LAHRACH, Bd Mohamed VI, Aït Melloul, Agadir. Tél (+212)528-837555 — lundi au samedi de 8h00 à 12h30 et de 14h30 à 18h00.",
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const bannerUrl = await bannerBackground('contact');
+
   return (
     <main>
-      <div className="page-banner banner-contact">
+      <div
+        className="page-banner banner-contact"
+        style={bannerUrl ? { backgroundImage: `url("${bannerUrl}")` } : undefined}
+      >
         <div>
           <h1>Contact</h1>
           <div className="subtitle">

@@ -1,11 +1,17 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import ImageManager from '@/components/admin/image-manager';
+import { listSiteImages } from '@/lib/images';
 
 export const metadata: Metadata = {
   title: 'Admin - Images',
   robots: { index: false, follow: false },
 };
 
-export default function AdminImagesPage() {
+/** Public bucket manager (step 4): upload, replace, delete, banners. */
+export default async function AdminImagesPage() {
+  const images = await listSiteImages();
+
   return (
     <main>
       <div className="page-banner">
@@ -15,16 +21,16 @@ export default function AdminImagesPage() {
       </div>
 
       <div className="container">
-        <div style={{ padding: '25px 0 40px' }}>
-          <div className="admin-notice">
-            Étape 4 : ajouter, remplacer et supprimer des images (bucket
-            public <code>site-images</code> de Supabase Storage).
-          </div>
-          <p>
-            Les candidatures déposent leurs CV dans le bucket privé{' '}
-            <code>cvs</code>, jamais accessible publiquement.
-          </p>
-        </div>
+        <ImageManager images={images} />
+
+        <p style={{ paddingBottom: 40 }}>
+          <Link href="/admin" className="btn-plus">
+            &#9666; Candidatures
+          </Link>{' '}
+          <Link href="/admin/offres" className="btn-plus">
+            Gérer les offres &#9656;
+          </Link>
+        </p>
       </div>
     </main>
   );

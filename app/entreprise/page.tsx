@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import CaptchaField from '@/components/captcha-field';
 import { OkserCard, ServicesNavCard } from '@/components/sidebar-cards';
+import { bannerBackground } from '@/lib/images';
 
 export const metadata: Metadata = {
   title: 'Espace Entreprise',
@@ -8,10 +9,15 @@ export const metadata: Metadata = {
     "Vous êtes une entreprise, une collectivité ou un organisme public ? Demandez votre devis auprès d'OKSER MAROC : gardiennage, recrutement, externalisation.",
 };
 
-export default function EntreprisePage() {
+export default async function EntreprisePage() {
+  const bannerUrl = await bannerBackground('entreprise');
+
   return (
     <main>
-      <div className="page-banner banner-entreprise">
+      <div
+        className="page-banner banner-entreprise"
+        style={bannerUrl ? { backgroundImage: `url("${bannerUrl}")` } : undefined}
+      >
         <div>
           <h1>Espace Entreprise</h1>
           <div className="subtitle">

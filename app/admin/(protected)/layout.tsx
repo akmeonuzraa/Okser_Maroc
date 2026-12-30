@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { logoutAction } from '@/lib/auth/actions';
 import { requireAdmin } from '@/lib/auth/session';
 import { hasSupabaseConfig } from '@/lib/supabase/config';
@@ -22,6 +23,12 @@ export default async function AdminLayout({
             <span className="admin-badge">mode démo</span>
           )}
         </span>
+
+        <nav className="admin-nav">
+          <Link href="/admin">Candidatures</Link>
+          <Link href="/admin/offres">Offres</Link>
+          <Link href="/admin/images">Images</Link>
+        </nav>
 
         {!hasSupabaseConfig && (
           <span className="admin-bar-note">

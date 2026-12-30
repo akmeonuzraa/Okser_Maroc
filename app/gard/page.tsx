@@ -4,6 +4,7 @@ import {
   LeftSidebar,
   RightSidebar,
 } from '@/components/sidebar-cards';
+import { bannerBackground } from '@/lib/images';
 import {
   banners,
   carouselImages,
@@ -31,10 +32,14 @@ export default async function GardPage({ searchParams }: Props) {
   const { id } = await searchParams;
   const key: ServiceId = normalizeServiceId(id);
   const banner = banners[key];
+  const bannerUrl = await bannerBackground('gard');
 
   return (
     <main>
-      <div className="page-banner banner-gard">
+      <div
+        className="page-banner banner-gard"
+        style={bannerUrl ? { backgroundImage: `url("${bannerUrl}")` } : undefined}
+      >
         <div>
           <h1>
             {banner.titleLines.map((line, i) => (

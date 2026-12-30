@@ -1,11 +1,17 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import OffersAdmin from '@/components/admin/offers-admin';
+import { listAllOffers } from '@/lib/offers';
 
 export const metadata: Metadata = {
   title: 'Admin - Offres',
   robots: { index: false, follow: false },
 };
 
-export default function AdminOffresPage() {
+/** Offers CRUD (step 4): list all statuses, create, edit, delete. */
+export default async function AdminOffresPage() {
+  const offers = await listAllOffers();
+
   return (
     <main>
       <div className="page-banner">
@@ -15,16 +21,16 @@ export default function AdminOffresPage() {
       </div>
 
       <div className="container">
-        <div style={{ padding: '25px 0 40px' }}>
-          <div className="admin-notice">
-            Étape 4 : créer, modifier et supprimer des offres (table{' '}
-            <code>job_offers</code>).
-          </div>
-          <p>
-            Les offres publiées apparaissent sur <code>/offres</code> et dans
-            le panneau « Derniers Offres » du site public.
-          </p>
-        </div>
+        <OffersAdmin offers={offers} />
+
+        <p style={{ paddingBottom: 40 }}>
+          <Link href="/admin" className="btn-plus">
+            &#9666; Candidatures
+          </Link>{' '}
+          <Link href="/admin/images" className="btn-plus">
+            Gérer les images &#9656;
+          </Link>
+        </p>
       </div>
     </main>
   );

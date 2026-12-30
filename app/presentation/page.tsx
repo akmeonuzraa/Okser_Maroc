@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LeftSidebar, RightSidebar } from '@/components/sidebar-cards';
+import { bannerBackground } from '@/lib/images';
 
 export const metadata: Metadata = {
   title: 'Présentation',
@@ -8,10 +9,17 @@ export const metadata: Metadata = {
     "OKSER MAROC est une société de services et de sécurité fondée à Agadir en 2014 par Abdelkabir AMOURA, agréée par le ministère de l'Intérieur.",
 };
 
-export default function PresentationPage() {
+export default async function PresentationPage() {
+  // Optional override: an uploaded `banner-presentation.*` replaces the
+  // CSS background (image manager, step 4).
+  const bannerUrl = await bannerBackground('presentation');
+
   return (
     <main>
-      <div className="page-banner banner-presentation">
+      <div
+        className="page-banner banner-presentation"
+        style={bannerUrl ? { backgroundImage: `url("${bannerUrl}")` } : undefined}
+      >
         <div>
           <h1>PRÉSENTATION OKSER MAROC</h1>
         </div>

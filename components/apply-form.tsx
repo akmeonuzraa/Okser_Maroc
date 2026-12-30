@@ -8,7 +8,8 @@ import {
   type ApplyState,
 } from '@/lib/actions/applications';
 import { validateFiles } from '@/lib/files';
-import { applicationSchema, fieldErrors } from '@/lib/schemas/application';
+import { applicationSchema } from '@/lib/schemas/application';
+import { fieldErrors } from '@/lib/schemas/common';
 
 const INITIAL: ApplyState = { ok: false, message: '', errors: {} };
 
@@ -202,7 +203,7 @@ export default function ApplyForm({
             CV (PDF ou Word) <span className="req">*</span>
           </label>
           <input type="file" name="cv" accept=".pdf,.doc,.docx" />
-          <small className="field-hint">5 Mo maximum</small>
+          <small className="field-hint">4 Mo maximum</small>
           {errorFor('cv') && <div className="field-error">{errorFor('cv')}</div>}
         </div>
         <div className="form-group">

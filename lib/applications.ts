@@ -40,7 +40,53 @@ export type SubmitResult = {
 };
 
 /** In-memory store used when Supabase is not configured (preview/demo). */
-const mockApplications: ApplicationRecord[] = [];
+const mockApplications: ApplicationRecord[] = [
+  {
+    id: 'mock_app_1',
+    offerId: '1',
+    fullName: 'Yassine El Amrani',
+    email: 'yassine.elamrani@demo.ma',
+    phone: '+212 6 12 34 56 78',
+    city: 'Agadir',
+    message:
+      "Bonjour, je suis disponible immédiatement pour un poste de gardien de nuit et je possède une expérience de 4 ans dans la surveillance de sites industriels.",
+    cvPath: null,
+    photoPath: null,
+    cvName: 'cv_yassine_elamrani.pdf',
+    status: 'new',
+    createdAt: '2026-12-29T09:30:00.000Z',
+  },
+  {
+    id: 'mock_app_2',
+    offerId: '1',
+    fullName: 'Fatima Zahra Bennis',
+    email: 'f.zahra.bennis@demo.ma',
+    phone: '+212 6 98 76 54 32',
+    city: 'Inezgane',
+    message:
+      "Diplômée en gestion des ressources humaines, je souhaite rejoindre OKSER MAROC en tant que chargée de relations clients. Références disponibles sur demande.",
+    cvPath: null,
+    photoPath: null,
+    cvName: 'cv_fatima_zahra_bennis.pdf',
+    status: 'accepted',
+    createdAt: '2026-12-27T14:05:00.000Z',
+  },
+  {
+    id: 'mock_app_3',
+    offerId: null,
+    fullName: 'Mohamed Ouhssaine',
+    email: 'm.ouhssaine@demo.ma',
+    phone: '+212 6 55 44 33 22',
+    city: 'Dcheira',
+    message:
+      "Candidature spontanée pour un poste d'agent de nettoyage. Je travaille dans le secteur depuis six ans et je suis disponible en horaires décalés.",
+    cvPath: null,
+    photoPath: null,
+    cvName: null,
+    status: 'declined',
+    createdAt: '2026-12-24T08:45:00.000Z',
+  },
+];
 
 function mockId(): string {
   return `mock_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
@@ -204,4 +250,58 @@ export async function listApplications(): Promise<ApplicationRecord[]> {
           : 'new',
     createdAt: row.created_at,
   }));
+}
+
+/**
+ * Accept or decline an application (admin action, RLS-gated in Supabase
+ * mode; in-memory in mock mode).
+ */
+export async function setApplicationStatus(
+  id: string,
+  status: 'accepted' | 'declined' | 'new',
+): Promise<{ ok: boolean; error?: string }> {
+  if (!hasSupabaseConfig) {
+    const record = mockApplications.find((a) => a.id === id);
+    if (!record) return { ok: false, error: 'Candidature introuvable.' };
+    record.status = status;
+    return { ok: true };
+  }
+
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return { ok: false, error: 'Service indisponible.' };
+
+  const { error } = await supabase
+    .from('applications')
+    .update({ status })
+    .eq('id', id);
+
+  if (error) {
+    console.error('[applications] status update failed:', error.message);
+    return { ok: false, error: 'Impossible de mettre à jour la candidature.' };
+  }
+  return { ok: true };
+}
+
+/**
+ * Short-lived signed URL to download a CV/photo from the PRIVATE bucket.
+ * Returns null in mock mode (files were never stored) or when the path is
+ * missing — the admin UI then hides the link.
+ */
+export async function signedFileUrl(
+  path: string | null,
+): Promise<string | null> {
+  if (!path || !hasSupabaseConfig) return null;
+
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return null;
+
+  const { data, error } = await supabase.storage
+    .from('cvs')
+    .createSignedUrl(path, 60 * 15); // 15 minutes
+
+  if (error) {
+    console.error('[applications] signed url failed:', error.message);
+    return null;
+  }
+  return data.signedUrl;
 }

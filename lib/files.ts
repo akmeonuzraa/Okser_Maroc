@@ -3,7 +3,9 @@
  * Kept outside the Zod schema so messages stay specific and human-readable.
  */
 
-export const CV_MAX_BYTES = 5 * 1024 * 1024; // 5 MB
+// 4 MB: Vercel caps request bodies at 4.5 MB, so a 5 MB CV would be
+// rejected by the platform before it ever reaches this check.
+export const CV_MAX_BYTES = 4 * 1024 * 1024; // 4 MB
 export const PHOTO_MAX_BYTES = 2 * 1024 * 1024; // 2 MB
 
 const CV_TYPES: Record<string, string> = {
@@ -50,9 +52,9 @@ export function validateFiles(
   let photoFile: FileLike | undefined;
 
   if (!isFile(cv) || cv.size === 0) {
-    errors.cv = 'Joignez votre CV (PDF ou Word, 5 Mo maximum).';
+    errors.cv = 'Joignez votre CV (PDF ou Word, 4 Mo maximum).';
   } else if (cv.size > CV_MAX_BYTES) {
-    errors.cv = 'CV trop lourd : 5 Mo maximum.';
+    errors.cv = 'CV trop lourd : 4 Mo maximum.';
   } else if (!CV_TYPES[cv.type]) {
     errors.cv = 'Format de CV non accepté : PDF ou Word uniquement.';
   } else {

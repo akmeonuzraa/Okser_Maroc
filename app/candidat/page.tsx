@@ -5,6 +5,7 @@ import {
   OffresCard,
   ServicesNavCard,
 } from '@/components/sidebar-cards';
+import { bannerBackground } from '@/lib/images';
 
 export const metadata: Metadata = {
   title: 'Espace Candidat',
@@ -12,10 +13,15 @@ export const metadata: Metadata = {
     "Vous cherchez un emploi ? Déposez votre candidature auprès d'OKSER MAROC à Agadir : inscrivez-vous, envoyez votre CV et vos expériences.",
 };
 
-export default function CandidatPage() {
+export default async function CandidatPage() {
+  const bannerUrl = await bannerBackground('candidat');
+
   return (
     <main>
-      <div className="page-banner banner-candidat">
+      <div
+        className="page-banner banner-candidat"
+        style={bannerUrl ? { backgroundImage: `url("${bannerUrl}")` } : undefined}
+      >
         <div>
           <h1>Espace Candidat</h1>
           <div className="subtitle">
