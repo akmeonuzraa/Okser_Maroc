@@ -90,6 +90,39 @@ npm run typecheck   # tsc --noEmit
    accept/decline, offers CRUD, image manager with banner overrides).
 5. **Test access rules, then check the Vercel preview before merging.**
 
+## Step 5 — Access rules, Vercel preview, merge
+
+### Access-rule suite (47 checks, `next start` + HTTP)
+
+| Check | Result |
+| --- | --- |
+| All 9 public routes without a session | `200` |
+| `/admin`, `/admin/offres`, `/admin/images` without a session | `307 → /admin/login` |
+| Admin pages + login page carry `noindex` | ✅ |
+| Draft / closed / unknown offer detail | `404` |
+| Login session cookie | `HttpOnly` ✅ |
+| **Every** admin action POSTed anonymously (`saveOffer`, `deleteOffer`, `setApplicationStatus`, `uploadImage`, `deleteImage`) | `303 → /admin/login` |
+| …and the rejected calls changed nothing (offer survives, status unchanged, no image created/deleted) | ✅ |
+| Same action replayed with a real session | works (`200`) |
+| Honeypot submission | fake success, **nothing stored** (row count unchanged) |
+| 3 valid applications, 4th same email | accepted ×3, then rate-limited |
+| Logout → guard re-engages | `303`, then `307` |
+
+Combined with Step 4’s 73 checks: **120 automated checks passing.**
+
+### Vercel
+
+- `vercel.json` pins the project to the **Next.js framework**, `npm ci`,
+  `npm run build` and Node 22 — the Vercel project had been created for the
+  old Vite site on `main`, so every Next.js commit failed its preview build
+  until this file existed.
+- Preview builds run in **mock mode** (no env vars needed): the site, admin
+  login (`admin@okser-maroc.com` / `okser-admin-dev`) and the full dashboard
+  work out of the box. In-memory demo data resets on each serverless
+  instance/invocation — expected until Supabase keys are added.
+- Once Supabase is configured (Step 2), RLS in `0001_init.sql` becomes the
+  third access gate; it cannot be exercised without a real project.
+
 ## Step 4 — Admin dashboard and image manager
 
 Everything below sits behind `requireAdmin()` **in the page layout and again
