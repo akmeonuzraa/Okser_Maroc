@@ -1063,6 +1063,22 @@ ul { list-style: none; }
 .status-draft { background: #f1f1f1; color: #666; }
 .status-closed, .status-declined { background: #fdecec; color: var(--red); }
 .status-new { background: #fff3d6; color: #7a5b00; }
+.status-read { background: #e8f1fd; color: #1d4f8f; }
+.status-handled { background: #eef0f2; color: #555; }
+
+/* Message source badges (contact / enterprise / candidate) */
+.kind-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.kind-contact { background: #f0ecff; color: #4b3f9e; }
+.kind-enterprise { background: #e6f7fb; color: #10627a; }
+.kind-candidate { background: #fdf0e6; color: #8a4b12; }
 
 .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .admin-actions form { display: inline-flex; gap: 8px; }

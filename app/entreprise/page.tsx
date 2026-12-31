@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import CaptchaField from '@/components/captcha-field';
+import EnterpriseForm from '@/components/forms/enterprise-form';
 import { OkserCard, ServicesNavCard } from '@/components/sidebar-cards';
 import { bannerBackground } from '@/lib/images';
 
@@ -32,77 +32,7 @@ export default async function EntreprisePage() {
           <div className="col-center">
             <h2 className="form-title-main">Formulaire Entreprise</h2>
 
-            <div className="form-section">
-              <div className="form-group">
-                <label>Sujet</label>
-                <select defaultValue="">
-                  <option value=""></option>
-                  <option value="gardiennage">
-                    Gardiennage et Surveillance
-                  </option>
-                  <option value="recrutement">
-                    Recrutement et mise à disposition
-                  </option>
-                  <option value="externalisation">
-                    Externalisation des taches et services
-                  </option>
-                  <option value="autre">Autre</option>
-                </select>
-              </div>
-              <div className="form-row-2">
-                <div className="form-group">
-                  <label>
-                    Nom &amp; Prénom <span className="req">*</span>
-                  </label>
-                  <input type="text" placeholder="Nom prénom *" />
-                </div>
-                <div className="form-group">
-                  <label>
-                    Société <span className="req">*</span>
-                  </label>
-                  <input type="text" placeholder="Société *" />
-                </div>
-              </div>
-              <div className="form-row-2">
-                <div className="form-group">
-                  <label>
-                    E-mail <span className="req">*</span>
-                  </label>
-                  <input type="email" placeholder="E-mail *" />
-                </div>
-                <div className="form-group">
-                  <label>
-                    Tél <span className="req">*</span>
-                  </label>
-                  <input type="tel" placeholder="Tél *" />
-                </div>
-              </div>
-              <div className="form-group">
-                <label>
-                  Adresse <span className="req">*</span>
-                </label>
-                <textarea placeholder="Adresse *" />
-              </div>
-              <div className="form-group">
-                <label>
-                  Message <span className="req">*</span>
-                </label>
-                <textarea placeholder="Message *" style={{ minHeight: '120px' }} />
-              </div>
-
-              {/* Captcha */}
-              <CaptchaField />
-              <div className="form-group">
-                <label>
-                  Vous êtes un être Humain <span className="req">*</span>
-                </label>
-                <input type="text" placeholder="Recopiez le code" />
-              </div>
-
-              <button className="btn-rouge" type="button">
-                Envoyer
-              </button>
-            </div>
+            <EnterpriseForm />
           </div>
 
           <div className="col-right">

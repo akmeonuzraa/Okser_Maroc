@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import CaptchaField from '@/components/captcha-field';
+import ContactForm from '@/components/forms/contact-form';
 import { bannerBackground } from '@/lib/images';
 
 export const metadata: Metadata = {
@@ -80,30 +80,7 @@ export default async function ContactPage() {
             <div className="contact-or">
               <span>OU</span>
             </div>
-            <div className="contact-form-block">
-              <div className="form-group">
-                <input type="text" placeholder="Nom / Raison Sociale *" />
-              </div>
-              <div className="form-group">
-                <input type="email" placeholder="Address E-mail *" />
-              </div>
-              <div className="form-group">
-                <input type="text" placeholder="Ville *" />
-              </div>
-              <div className="form-group">
-                <input type="tel" placeholder="Tél *" />
-              </div>
-              <div className="form-group">
-                <textarea placeholder="Votre Message *" />
-              </div>
-              <CaptchaField />
-              <div className="contact-human-row">
-                <input type="text" placeholder="êtes-vous un être humain ? *" />
-                <button className="btn-rouge" type="button">
-                  Envoyer
-                </button>
-              </div>
-            </div>
+            <ContactForm />
           </div>
         </div>
       </div>

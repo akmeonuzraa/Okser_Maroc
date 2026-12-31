@@ -66,3 +66,36 @@ export async function checkApplicationRateLimit(email: string): Promise<boolean>
     return true;
   }
 }
+
+/**
+ * Public message limit (contact / enterprise / candidate forms): at most 3
+ * submissions per email per hour. Same two layers as applications, but with
+ * its own RPC (`message_rate_ok`, see 0003_messages_followup.sql) so the
+ * counter only ever sees the messages table.
+ */
+export async function checkMessageRateLimit(email: string): Promise<boolean> {
+  const normalized = email.trim().toLowerCase();
+
+  if (!checkLocalRateLimit(`message:${normalized}`)) return false;
+
+  if (!hasSupabaseConfig) return true;
+
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return true;
+
+  try {
+    const { data, error } = await supabase.rpc('message_rate_ok', {
+      p_email: normalized,
+      p_window_minutes: 60,
+      p_max: MAX_PER_WINDOW,
+    });
+    if (error) {
+      console.error('[rate-limit] message rpc failed:', error.message);
+      return true; // degrade to the local layer
+    }
+    return data !== false;
+  } catch (err) {
+    console.error('[rate-limit] message rpc threw:', err);
+    return true;
+  }
+}

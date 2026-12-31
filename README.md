@@ -17,7 +17,7 @@ The site is a **Next.js (App Router) + TypeScript** application, originally port
 | `/offres` | Published job ads |
 | `/offres/[id]` | Ad details + apply form |
 | `/admin/login` | Admin sign-in (Supabase Auth) |
-| `/admin` | Applications: accept / decline |
+| `/admin` | Applications (accept / decline) + messages (read / handled) |
 | `/admin/offres` | Create, edit, delete ads |
 | `/admin/images` | Add, replace, delete pictures |
 
@@ -57,21 +57,24 @@ npm run typecheck   # tsc --noEmit
 │   └── admin/               # login, applications, offres, images
 ├── components/              # site-header, site-footer, sidebar-cards,
 │   │                        # hero, service-viewer, captcha-field,
-│   │                        # apply-form, admin/login-form,
+│   │                        # apply-form, forms/{contact,enterprise,
+│   │                        # candidate}-form, admin/login-form,
 │   │                        # admin/offers-admin, admin/applications-table,
-│   │                        # admin/image-manager
+│   │                        # admin/messages-table, admin/image-manager
 ├── lib/
 │   ├── offers.ts            # Job offers (Supabase + mock fallback + admin CRUD)
 │   ├── services.ts          # Service pages content (tabs, copy, images)
 │   ├── applications.ts      # Store/list applications, status, signed URLs
+│   ├── messages.ts          # Public form messages, status, signed URLs
 │   ├── images.ts            # site-images bucket + banner overrides
 │   ├── files.ts             # Upload validation (size, MIME, safe names)
 │   ├── rate-limit.ts        # Sliding window + Supabase RPC
 │   ├── auth/                # Session, Zod login schema, server actions
-│   ├── actions/             # Server actions (apply, login/logout, admin)
+│   ├── actions/             # Server actions (apply, messages, login/logout, admin)
 │   ├── schemas/             # Shared Zod schemas (browser + server)
 │   └── supabase/            # config / server / browser / public clients
-├── supabase/migrations/     # 0001_init.sql, 0002_rate_limit.sql
+├── supabase/migrations/     # 0001_init.sql, 0002_rate_limit.sql,
+│                            # 0003_messages_followup.sql
 ├── css/style.css            # Global stylesheet (ported from the Vite site)
 ├── public/images/           # Logos, banners and service imagery
 ├── next.config.ts
@@ -89,6 +92,49 @@ npm run typecheck   # tsc --noEmit
 4. **Admin dashboard and image manager** — ✅ done (applications table with
    accept/decline, offers CRUD, image manager with banner overrides).
 5. **Test access rules, then check the Vercel preview before merging.**
+6. **Follow-up: wire the public forms** — ✅ done (contact, entreprise and
+   candidat forms now write to the `messages` table and appear in the admin
+   dashboard; not part of the original 5 steps).
+
+## Follow-up — Public forms wired to the `messages` table
+
+The original site’s contact / entreprise / candidat forms were inert buttons
+(no backend at all). They now submit for real, reusing the exact protection
+stack from the application form:
+
+- **Three forms, one action** (`components/forms/*-form.tsx` →
+  `lib/actions/messages.ts`): a hidden `kind` field selects the Zod schema
+  (`contactSchema` / `enterpriseSchema` / `candidateSchema` in
+  `lib/schemas/message.ts`), validated **twice** — inline in the browser and
+  authoritatively in the action. An unknown kind is rejected outright.
+- **Protections**: honeypot (fake success, nothing stored), Zod validation,
+  optional file check (candidate “CV + Photo”, PDF/Word/JPEG/PNG/WEBP, 4 MB),
+  and **3 messages per email per hour** (local sliding window + new
+  `message_rate_ok` RPC — see `0003_messages_followup.sql`, which also adds
+  the `candidate` kind, `address` and `file_path` columns).
+- **Storage** (`lib/messages.ts`): Supabase insert with RLS anonymous insert;
+  the candidate CV goes to the private `cvs` bucket (signed URL in admin).
+  Mock mode keeps messages in memory like every other dataset.
+- **Admin** (`/admin`, `components/admin/messages-table.tsx`): a second
+  dashboard section with type badges (Contact / Entreprise / Candidature),
+  readable subject labels, attachment download, and **Marquer lu / Traiter /
+  Annuler** via `setMessageStatusAction` — first line `requireAdmin()`, RLS
+  as the third gate.
+- **Passwords are never sent**: the candidate form still renders its
+  account fields (public sign-up is disabled), but those inputs carry no
+  `name` attribute, so the browser submits nothing sensitive.
+- `next.config.ts` sets `experimental.serverActions.bodySizeLimit` to
+  `4.4 mb` — the 1 MB default would have rejected legitimate 2 MB CVs before
+  our own validation ran (4.4 MB keeps multipart requests under Vercel’s
+  4.5 MB cap).
+- **44-check E2E suite** (`test-messages.ps1`): form rendering + action
+  extraction, inline validation errors, success paths for all three kinds,
+  honeypot stores nothing, email-confirm mismatch rejected, anonymous
+  status change → `303 /admin/login` with no state change, authed status
+  change applied, 3-per-hour rate limit, and final row counts.
+
+Full regression after the follow-up: **44 + 73 + 47 = 164 automated checks
+passing** (plus the Step 2/3 login and apply suites).
 
 ## Step 5 — Access rules, Vercel preview, merge
 
@@ -108,14 +154,16 @@ npm run typecheck   # tsc --noEmit
 | 3 valid applications, 4th same email | accepted ×3, then rate-limited |
 | Logout → guard re-engages | `303`, then `307` |
 
-Combined with Step 4’s 73 checks: **120 automated checks passing.**
+Combined with Step 4’s 73 checks: **120 automated checks passing** (164
+after the public-forms follow-up below).
 
 ### Vercel
 
-- `vercel.json` pins the project to the **Next.js framework**, `npm ci`,
-  `npm run build` and Node 22 — the Vercel project had been created for the
-  old Vite site on `main`, so every Next.js commit failed its preview build
-  until this file existed.
+- `vercel.json` pins the project to the **Next.js framework**, `npm ci` and
+  `npm run build` — the Vercel project had been created for the old Vite
+  site on `main`, so every Next.js commit failed its preview build until
+  this file existed (an earlier version also set `engines`, which the
+  `vercel.json` schema rejects with `additionalProperties: false`).
 - Preview builds run in **mock mode** (no env vars needed): the site, admin
   login (`admin@okser-maroc.com` / `okser-admin-dev`) and the full dashboard
   work out of the box. In-memory demo data resets on each serverless

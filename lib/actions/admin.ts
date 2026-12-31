@@ -8,6 +8,7 @@ import {
   updateOffer,
 } from '@/lib/offers';
 import { setApplicationStatus } from '@/lib/applications';
+import { setMessageStatus } from '@/lib/messages';
 import { deleteSiteImage, uploadSiteImage } from '@/lib/images';
 import { fieldErrors } from '@/lib/schemas/common';
 import { offerSchema } from '@/lib/schemas/offer';
@@ -121,6 +122,32 @@ export async function setApplicationStatusAction(
 
   // Admin pages are dynamic — no revalidation needed, the list re-renders.
   return { ok: true, message: 'Candidature mise à jour.', errors: {} };
+}
+
+// ---------------------------------------------------------------------------
+// Messages (public contact / enterprise / candidate forms)
+// ---------------------------------------------------------------------------
+
+/** Mark a message as new / read / handled (buttons submit the status value). */
+export async function setMessageStatusAction(
+  _prev: AdminFormState,
+  formData: FormData,
+): Promise<AdminFormState> {
+  await requireAdmin();
+
+  const id = String(formData.get('id') ?? '').trim();
+  const status = String(formData.get('status') ?? '');
+
+  if (!id || (status !== 'new' && status !== 'read' && status !== 'handled')) {
+    return { ...EMPTY, message: 'Action invalide.' };
+  }
+
+  const result = await setMessageStatus(id, status);
+  if (!result.ok) {
+    return { ...EMPTY, message: result.error ?? 'Mise à jour impossible.' };
+  }
+
+  return { ok: true, message: 'Message mis à jour.', errors: {} };
 }
 
 // ---------------------------------------------------------------------------

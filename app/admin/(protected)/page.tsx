@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import ApplicationsTable from '@/components/admin/applications-table';
+import MessagesTable from '@/components/admin/messages-table';
 import { listApplications, signedFileUrl } from '@/lib/applications';
+import { listMessages, signedMessageFileUrl } from '@/lib/messages';
 import { listAllOffers } from '@/lib/offers';
 
 export const metadata: Metadata = {
@@ -10,13 +12,15 @@ export const metadata: Metadata = {
 };
 
 /**
- * Admin home: applications dashboard. Guarded by requireAdmin() in the
- * (protected) layout; rows mutate through Server Actions (step 4).
+ * Admin home: applications + public-form messages dashboard. Guarded by
+ * requireAdmin() in the (protected) layout; rows mutate through Server
+ * Actions (steps 4 + contact-form follow-up).
  */
 export default async function AdminPage() {
-  const [applications, offers] = await Promise.all([
+  const [applications, offers, messages] = await Promise.all([
     listApplications(),
     listAllOffers(),
+    listMessages(),
   ]);
 
   const offerTitles: Record<string, string> = {};
@@ -28,6 +32,13 @@ export default async function AdminPage() {
     if (!app.cvPath) continue;
     const url = await signedFileUrl(app.cvPath);
     if (url) cvUrls[app.id] = url;
+  }
+
+  const fileUrls: Record<string, string> = {};
+  for (const msg of messages) {
+    if (!msg.filePath) continue;
+    const url = await signedMessageFileUrl(msg.filePath);
+    if (url) fileUrls[msg.id] = url;
   }
 
   return (
@@ -46,6 +57,10 @@ export default async function AdminPage() {
           offerTitles={offerTitles}
           cvUrls={cvUrls}
         />
+
+        <h2 className="section-title">Messages reçus</h2>
+
+        <MessagesTable messages={messages} fileUrls={fileUrls} />
 
         <p style={{ paddingBottom: 40 }}>
           <Link href="/admin/offres" className="btn-plus">

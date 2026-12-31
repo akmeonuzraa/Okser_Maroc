@@ -74,6 +74,27 @@ export function validateFiles(
   return { errors, cv: cvFile, photo: photoFile };
 }
 
+/**
+ * Optional attachment for the candidate message form ("CV + Photo").
+ * Absent/empty is fine (the field is not required); a file that IS present
+ * must be a CV or photo within the 4 MB request budget.
+ */
+export function validateMessageFile(file: unknown): {
+  errors: FileErrors;
+  file?: FileLike;
+} {
+  if (!isFile(file) || file.size === 0) return { errors: {} };
+  if (file.size > CV_MAX_BYTES) {
+    return { errors: { cv: 'Fichier trop lourd : 4 Mo maximum.' } };
+  }
+  if (!CV_TYPES[file.type] && !PHOTO_TYPES[file.type]) {
+    return {
+      errors: { cv: 'Format non accepté : PDF, Word, JPEG, PNG ou WEBP.' },
+    };
+  }
+  return { errors: {}, file };
+}
+
 /** Sanitises a filename for use as a storage object key. */
 export function safeFileName(name: string): string {
   const base = name.split(/[\\/]/).pop() ?? 'file';
