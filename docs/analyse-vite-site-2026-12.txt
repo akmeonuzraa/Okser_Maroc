@@ -1,4 +1,15 @@
 ================================================================================
+ARCHIVED ANALYSIS - ORIGINAL VITE SITE (superseded)
+================================================================================
+This document describes the ORIGINAL static Vite site that this repository
+used to contain (branch main, last commit 2026-12-21). It is kept for
+historical reference only.
+
+The repository has since been rewritten as a Next.js + Supabase application
+on branch okser: see README.md for the current architecture, routes, test
+suites and roadmap. Nothing below this header describes the current codebase.
+================================================================================
+================================================================================
 OKSER MAROC - FULL PROJECT ANALYSIS
 Repository : okser-essai
 Branch     : main (clean working tree)

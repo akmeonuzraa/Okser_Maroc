@@ -11,7 +11,6 @@
 import { createClient } from '@supabase/supabase-js';
 import {
   hasSupabaseConfig,
-  supabaseAnonKey,
   supabaseServiceRoleKey,
   supabaseUrl,
 } from '@/lib/supabase/config';
