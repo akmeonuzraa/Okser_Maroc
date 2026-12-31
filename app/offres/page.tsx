@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getOffers } from '@/lib/offers';
+import { pageSeo } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Offres d’emploi',
+  title: "Offres d'emploi",
   description:
     "Offres d'emploi publiées par OKSER MAROC à Agadir et en région.",
+  ...pageSeo('/offres'),
 };
 
 export default async function OffresPage() {

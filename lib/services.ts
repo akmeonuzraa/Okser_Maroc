@@ -157,10 +157,33 @@ export const serviceTitles: Record<ServiceId, string> = {
   '3': 'Externalisation des taches et services',
 };
 
-/** Normalises the ?id= query parameter to a known ServiceId (default '1'). */
-export function normalizeServiceId(
+/**
+ * Canonical URL slug per topic — one indexable URL per service
+ * (/gard/gardiennage, /gard/recrutement, /gard/externalisation).
+ */
+export const serviceSlugs: Record<ServiceId, string> = {
+  '1': 'gardiennage',
+  '2': 'recrutement',
+  '3': 'externalisation',
+};
+
+const slugToService = new Map<string, ServiceId>(
+  (Object.keys(serviceSlugs) as ServiceId[]).map((id) => [
+    serviceSlugs[id],
+    id,
+  ]),
+);
+
+/**
+ * Parses a service identifier: accepts the legacy numeric ids ('1'|'2'|'3')
+ * from the original site's /gard?id= URLs as well as the canonical slugs.
+ * Returns null for anything unknown (callers 404 or fall back).
+ */
+export function parseServiceId(
   raw: string | string[] | undefined,
-): ServiceId {
+): ServiceId | null {
   const value = Array.isArray(raw) ? raw[0] : raw;
-  return value === '2' || value === '3' ? value : '1';
+  if (!value) return null;
+  if (value === '1' || value === '2' || value === '3') return value;
+  return slugToService.get(value) ?? null;
 }

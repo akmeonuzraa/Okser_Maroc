@@ -4,10 +4,17 @@ import { notFound } from 'next/navigation';
 import ApplyForm from '@/components/apply-form';
 import { LeftSidebar, RightSidebar } from '@/components/sidebar-cards';
 import { getOffer } from '@/lib/offers';
+import { SITE_URL, absoluteUrl, pageSeo } from '@/lib/site';
 
 type Props = {
   params: Promise<{ id: string }>;
 };
+
+/** Parses the site's dd/mm/yyyy display date into schema.org yyyy-mm-dd. */
+function datePosted(date: string): string | undefined {
+  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(date);
+  return m ? `${m[3]}-${m[2]}-${m[1]}` : undefined;
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
@@ -15,6 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: offer ? offer.title : 'Offre introuvable',
     description: offer ? offer.description : undefined,
+    ...pageSeo(`/offres/${id}`),
   };
 }
 
@@ -23,8 +31,32 @@ export default async function OffreDetailPage({ params }: Props) {
   const offer = await getOffer(id);
   if (!offer) notFound();
 
+  const posted = datePosted(offer.date);
+  const jobPostingJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'JobPosting',
+    title: offer.title,
+    description: offer.description,
+    url: absoluteUrl(`/offres/${offer.id}`),
+    ...(posted ? { datePosted: posted } : {}),
+    hiringOrganization: {
+      '@type': 'Organization',
+      name: 'OKSER Maroc',
+      sameAs: SITE_URL,
+    },
+    jobLocation: {
+      '@type': 'PostalAddress',
+      addressLocality: offer.location,
+      addressCountry: 'MA',
+    },
+  };
+
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jobPostingJsonLd) }}
+      />
       <div className="page-banner">
         <div>
           <h1>Offre d&apos;emploi</h1>

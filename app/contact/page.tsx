@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import ContactForm from '@/components/forms/contact-form';
 import { bannerBackground } from '@/lib/images';
+import { pageSeo } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    "Contactez OKSER MAROC : 5, Imm LAHRACH, Bd Mohamed VI, Aït Melloul, Agadir. Tél (+212)528-837555 — lundi au samedi de 8h00 à 12h30 et de 14h30 à 18h00.",
+    "Contactez OKSER MAROC : 5, Imm LAHRACH, Bd Mohamed VI, Aït Melloul, Agadir. Tél (+212)528-837555 - lundi au samedi de 8h00 à 12h30 et de 14h30 à 18h00.",
+  ...pageSeo('/contact'),
 };
 
 export default async function ContactPage() {

@@ -26,19 +26,19 @@ export function ServicesNavCard() {
       <div className="sidebar-card-header">Nos Services</div>
       <ul className="services-nav">
         <li>
-          <Link href="/gard?id=1">
+          <Link href="/gard/gardiennage">
             Gardiennage et Surveillance{' '}
             <span className="chevron">&rsaquo;</span>
           </Link>
         </li>
         <li>
-          <Link href="/gard?id=2">
+          <Link href="/gard/recrutement">
             Recrutement et mise à disposition du personnel{' '}
             <span className="chevron">&rsaquo;</span>
           </Link>
         </li>
         <li>
-          <Link href="/gard?id=3">
+          <Link href="/gard/externalisation">
             Externalisation des taches et services{' '}
             <span className="chevron">&rsaquo;</span>
           </Link>

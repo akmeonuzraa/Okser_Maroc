@@ -2,11 +2,13 @@ import type { Metadata } from 'next';
 import EnterpriseForm from '@/components/forms/enterprise-form';
 import { OkserCard, ServicesNavCard } from '@/components/sidebar-cards';
 import { bannerBackground } from '@/lib/images';
+import { pageSeo } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Espace Entreprise',
   description:
     "Vous êtes une entreprise, une collectivité ou un organisme public ? Demandez votre devis auprès d'OKSER MAROC : gardiennage, recrutement, externalisation.",
+  ...pageSeo('/entreprise'),
 };
 
 export default async function EntreprisePage() {

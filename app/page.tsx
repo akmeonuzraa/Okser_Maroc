@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Hero from '@/components/hero';
 import { getOffers } from '@/lib/offers';
+import { pageSeo } from '@/lib/site';
 
 export const metadata: Metadata = {
   // The root layout's title template only applies to child segments, so the
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
   title: 'OKSER Maroc - Accueil',
   description:
     "OKSER MAROC à Agadir : sécurité et surveillance, recrutement et mise à disposition de personnel, externalisation des tâches et services. Découvrez nos services et nos offres d'emploi.",
+  ...pageSeo('/'),
 };
 
 const services = [
@@ -17,21 +19,21 @@ const services = [
     alt: 'Gardiennage et Surveillance',
     title: 'Gardiennage et Surveillance',
     text: "La sécurité de votre patrimoine et de vos collaborateurs - quelle que soit la nature des risques auxquels vous êtes exposés - est une composante à part entière de votre stratégie d'entreprise, nos collaborateurs sont présents jour et nuit, tout au long de l'année pour assurer votre protection.",
-    href: '/gard?id=1',
+    href: '/gard/gardiennage',
   },
   {
     img: '/images/service-recrutement.png',
     alt: 'Recrutement et mise à disposition du personnel',
     title: 'Recrutement et mise à disposition du personnel',
     text: "Une équipe de professionnels est à votre disposition pour répondre à vos besoins de recrutement et gestion de votre personnel. Notre mission est de vous accompagner dans vos besoins en flexibilité pour : 1- Ajuster les effectifs 2- Intégrer les compétences 3- Simplifier la gestion",
-    href: '/gard?id=2',
+    href: '/gard/recrutement',
   },
   {
     img: '/images/service-externalisation.png',
     alt: 'Externalisation des taches et services',
     title: 'Externalisation des taches et services',
     text: "L'externalisation est un moyen très efficace pour améliorer le quotidien de votre entreprise et augmenter ses profits et la gamme de ses compétences",
-    href: '/gard?id=3',
+    href: '/gard/externalisation',
   },
 ];
 

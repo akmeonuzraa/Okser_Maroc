@@ -6,11 +6,13 @@ import {
   ServicesNavCard,
 } from '@/components/sidebar-cards';
 import { bannerBackground } from '@/lib/images';
+import { pageSeo } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Espace Candidat',
   description:
     "Vous cherchez un emploi ? Déposez votre candidature auprès d'OKSER MAROC à Agadir : inscrivez-vous, envoyez votre CV et vos expériences.",
+  ...pageSeo('/candidat'),
 };
 
 export default async function CandidatPage() {

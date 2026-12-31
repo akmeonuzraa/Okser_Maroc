@@ -2,11 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LeftSidebar, RightSidebar } from '@/components/sidebar-cards';
 import { bannerBackground } from '@/lib/images';
+import { pageSeo } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Présentation',
   description:
     "OKSER MAROC est une société de services et de sécurité fondée à Agadir en 2014 par Abdelkabir AMOURA, agréée par le ministère de l'Intérieur.",
+  ...pageSeo('/presentation'),
 };
 
 export default async function PresentationPage() {
