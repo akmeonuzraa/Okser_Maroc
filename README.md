@@ -12,7 +12,7 @@ The site is a **Next.js (App Router) + TypeScript** application, originally port
 | `/presentation` | Company presentation |
 | `/candidat` | Espace Candidat — application form |
 | `/entreprise` | Espace Entreprise — enquiry form |
-| `/gard?id=1\|2\|3` | Service details (gardiennage, recrutement, externalisation) |
+| `/gard/[slug]` | Service details — `/gard/gardiennage`, `/gard/recrutement`, `/gard/externalisation` (legacy `/gard?id=1\|2\|3` URLs permanently redirect) |
 | `/contact` | Contact details, map, enquiry form |
 | `/offres` | Published job ads |
 | `/offres/[id]` | Ad details + apply form |
@@ -43,17 +43,47 @@ Vite is gone — `npm run dev` starts the Next.js dev server and prints the loca
 npm run build       # production build
 npm run start       # serve the production build
 npm run typecheck   # tsc --noEmit
+npm run lint        # ESLint (eslint-config-next, flat config)
+npm test            # build + run every E2E suite (tests/*.ps1)
 ```
+
+### Tests
+
+All HTTP-level suites live in `tests/` and run against a freshly built
+`next start` server (one restart per suite so mock-mode state is clean):
+
+| Suite | Covers |
+| --- | --- |
+| `test-admin-login.ps1` | Step 2 — login, session, guards (legacy print-only) |
+| `test-apply.ps1` / `test-apply2.ps1` | Step 3 — apply form validation, CV, rate limit (legacy print-only) |
+| `test-step4.ps1` | 73 checks — dashboard, offers CRUD, image manager, banners |
+| `test-step5.ps1` | 47 checks — access rules, 404s, honeypot, logout |
+| `test-messages.ps1` | 44 checks — the three public message forms |
+
+`npm test` runs `tests/run-tests.ps1` (PowerShell; also used by CI on
+Windows). It builds first — pass `-SkipBuild` (`npm test -- -SkipBuild`) to
+reuse an existing `.next`. The three `Ok()`-based suites fail the run on any
+failed check; the legacy print-only suites fail it if their output contains
+a failed line.
+
+### Continuous integration
+
+`.github/workflows/ci.yml` runs on every push to `main`/`okser` and on pull
+requests: `npm ci` → `npm run lint` → `npm run typecheck` on Ubuntu, and the
+full `npm test` E2E run on Windows.
 
 ## Project structure
 
 ```text
 .
+├── .github/workflows/ci.yml # CI: lint + typecheck (Ubuntu), E2E (Windows)
 ├── app/                     # App Router routes (one folder per route)
-│   ├── layout.tsx           # Root layout: header, footer, global CSS
+│   ├── layout.tsx           # Root layout: header, footer, global CSS,
+│   │                        # metadataBase/OpenGraph, Organization JSON-LD
 │   ├── page.tsx             # Accueil
-│   ├── presentation/ candidat/ entreprise/ gard/ contact/
-│   ├── offres/              # Job ads (list + [id] detail)
+│   ├── presentation/ candidat/ entreprise/ contact/
+│   ├── gard/                # [id] slug pages + legacy ?id= redirect
+│   ├── offres/              # Job ads (list + [id] detail, JobPosting JSON-LD)
 │   └── admin/               # login, applications, offres, images
 ├── components/              # site-header, site-footer, sidebar-cards,
 │   │                        # hero, service-viewer, captcha-field,
@@ -62,8 +92,9 @@ npm run typecheck   # tsc --noEmit
 │   │                        # admin/offers-admin, admin/applications-table,
 │   │                        # admin/messages-table, admin/image-manager
 ├── lib/
+│   ├── site.ts              # Canonical URL, site name, Organization JSON-LD
 │   ├── offers.ts            # Job offers (Supabase + mock fallback + admin CRUD)
-│   ├── services.ts          # Service pages content (tabs, copy, images)
+│   ├── services.ts          # Service pages content (tabs, copy, images, slugs)
 │   ├── applications.ts      # Store/list applications, status, signed URLs
 │   ├── messages.ts          # Public form messages, status, signed URLs
 │   ├── images.ts            # site-images bucket + banner overrides
@@ -75,8 +106,11 @@ npm run typecheck   # tsc --noEmit
 │   └── supabase/            # config / server / browser / public clients
 ├── supabase/migrations/     # 0001_init.sql, 0002_rate_limit.sql,
 │                            # 0003_messages_followup.sql
+├── tests/                   # E2E suites (test-*.ps1) + run-tests.ps1 runner
+├── docs/                    # Archived analysis of the original Vite site
 ├── css/style.css            # Global stylesheet (ported from the Vite site)
 ├── public/images/           # Logos, banners and service imagery
+├── eslint.config.mjs        # Flat ESLint config (eslint-config-next)
 ├── next.config.ts
 ├── tsconfig.json
 └── package.json
