@@ -2,8 +2,5 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "installCommand": "npm ci",
-  "buildCommand": "npm run build",
-  "engines": {
-    "node": "22.x"
-  }
+  "buildCommand": "npm run build"
 }
