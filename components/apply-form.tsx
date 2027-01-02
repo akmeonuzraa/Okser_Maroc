@@ -122,10 +122,10 @@ export default function ApplyForm({
 
       <div className="form-row-2">
         <div className="form-group">
-          <label>
+          <label htmlFor="apply-fullName">
             Nom complet <span className="req">*</span>
           </label>
-          <input
+          <input id="apply-fullName"
             type="text"
             name="fullName"
             placeholder="Nom complet *"
@@ -136,10 +136,10 @@ export default function ApplyForm({
           )}
         </div>
         <div className="form-group">
-          <label>
+          <label htmlFor="apply-email">
             E-mail <span className="req">*</span>
           </label>
-          <input
+          <input id="apply-email"
             type="email"
             name="email"
             placeholder="E-mail *"
@@ -153,10 +153,10 @@ export default function ApplyForm({
 
       <div className="form-row-2">
         <div className="form-group">
-          <label>
+          <label htmlFor="apply-phone">
             Tél ou Gsm <span className="req">*</span>
           </label>
-          <input
+          <input id="apply-phone"
             type="tel"
             name="phone"
             placeholder="Tél ou Gsm *"
@@ -167,10 +167,10 @@ export default function ApplyForm({
           )}
         </div>
         <div className="form-group">
-          <label>
+          <label htmlFor="apply-city">
             Ville <span className="req">*</span>
           </label>
-          <input
+          <input id="apply-city"
             type="text"
             name="city"
             placeholder="Ville *"
@@ -183,10 +183,10 @@ export default function ApplyForm({
       </div>
 
       <div className="form-group">
-        <label>
+        <label htmlFor="apply-message">
           Votre message <span className="req">*</span>
         </label>
-        <textarea
+        <textarea id="apply-message"
           name="message"
           placeholder="Présentez votre expérience et votre profil *"
           style={{ minHeight: '120px' }}
@@ -199,16 +199,16 @@ export default function ApplyForm({
 
       <div className="form-row-2">
         <div className="form-group">
-          <label>
+          <label htmlFor="apply-cv">
             CV (PDF ou Word) <span className="req">*</span>
           </label>
-          <input type="file" name="cv" accept=".pdf,.doc,.docx" />
+          <input id="apply-cv" type="file" name="cv" accept=".pdf,.doc,.docx" />
           <small className="field-hint">4 Mo maximum</small>
           {errorFor('cv') && <div className="field-error">{errorFor('cv')}</div>}
         </div>
         <div className="form-group">
-          <label>Photo</label>
-          <input
+          <label htmlFor="apply-photo">Photo</label>
+          <input id="apply-photo"
             type="file"
             name="photo"
             accept="image/jpeg,image/png,image/webp"
@@ -223,10 +223,10 @@ export default function ApplyForm({
       <CaptchaField />
 
       <div className="form-group">
-        <label>
+        <label htmlFor="apply-human">
           Vous êtes un être Humain <span className="req">*</span>
         </label>
-        <input
+        <input id="apply-human"
           type="text"
           name="human"
           placeholder="Recopiez le code ci-dessus *"

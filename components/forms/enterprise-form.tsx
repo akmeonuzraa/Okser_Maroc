@@ -86,8 +86,8 @@ export default function EnterpriseForm() {
       <input type="hidden" name="kind" value="enterprise" />
 
       <div className="form-group">
-        <label>Sujet</label>
-        <select
+        <label htmlFor="enterprise-subject">Sujet</label>
+        <select id="enterprise-subject"
           name="subject"
           defaultValue=""
           aria-invalid={Boolean(errorFor('subject'))}
@@ -106,10 +106,10 @@ export default function EnterpriseForm() {
       </div>
       <div className="form-row-2">
         <div className="form-group">
-          <label>
+          <label htmlFor="enterprise-name">
             Nom &amp; Prénom <span className="req">*</span>
           </label>
-          <input
+          <input id="enterprise-name"
             type="text"
             name="name"
             placeholder="Nom prénom *"
@@ -120,10 +120,10 @@ export default function EnterpriseForm() {
           )}
         </div>
         <div className="form-group">
-          <label>
+          <label htmlFor="enterprise-company">
             Société <span className="req">*</span>
           </label>
-          <input
+          <input id="enterprise-company"
             type="text"
             name="company"
             placeholder="Société *"
@@ -136,10 +136,10 @@ export default function EnterpriseForm() {
       </div>
       <div className="form-row-2">
         <div className="form-group">
-          <label>
+          <label htmlFor="enterprise-email">
             E-mail <span className="req">*</span>
           </label>
-          <input
+          <input id="enterprise-email"
             type="email"
             name="email"
             placeholder="E-mail *"
@@ -150,10 +150,10 @@ export default function EnterpriseForm() {
           )}
         </div>
         <div className="form-group">
-          <label>
+          <label htmlFor="enterprise-phone">
             Tél <span className="req">*</span>
           </label>
-          <input
+          <input id="enterprise-phone"
             type="tel"
             name="phone"
             placeholder="Tél *"
@@ -165,10 +165,10 @@ export default function EnterpriseForm() {
         </div>
       </div>
       <div className="form-group">
-        <label>
+        <label htmlFor="enterprise-address">
           Adresse <span className="req">*</span>
         </label>
-        <textarea
+        <textarea id="enterprise-address"
           name="address"
           placeholder="Adresse *"
           aria-invalid={Boolean(errorFor('address'))}
@@ -178,10 +178,10 @@ export default function EnterpriseForm() {
         )}
       </div>
       <div className="form-group">
-        <label>
+        <label htmlFor="enterprise-message">
           Message <span className="req">*</span>
         </label>
-        <textarea
+        <textarea id="enterprise-message"
           name="message"
           placeholder="Message *"
           style={{ minHeight: '120px' }}
@@ -195,10 +195,10 @@ export default function EnterpriseForm() {
       {/* Captcha */}
       <CaptchaField />
       <div className="form-group">
-        <label>
+        <label htmlFor="enterprise-human">
           Vous êtes un être Humain <span className="req">*</span>
         </label>
-        <input
+        <input id="enterprise-human"
           type="text"
           name="human"
           placeholder="Recopiez le code"

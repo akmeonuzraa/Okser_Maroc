@@ -90,13 +90,13 @@ export function ConnexionCard() {
         <p className="desc">
           Accedez à votre compte, actualiser votre profil ou votre CV
         </p>
-        <label>Email</label>
-        <input type="email" />
-        <label>Mot de passe</label>
-        <input type="password" />
+        <label htmlFor="sidebar-login-email">Email</label>
+        <input id="sidebar-login-email" type="email" />
+        <label htmlFor="sidebar-login-password">Mot de passe</label>
+        <input id="sidebar-login-password" type="password" />
         <button className="btn-rouge">Connexion</button>
         <div className="connexion-links">
-          <a href="#">Mot de passe Oublie?</a>
+          <span>Mot de passe Oublie?</span>
           <Link href="/candidat">creer un compte</Link>
         </div>
         <button className="share-btn">Partager</button>

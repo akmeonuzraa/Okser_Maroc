@@ -99,10 +99,10 @@ export default function CandidateForm() {
         </div>
         <div className="form-row-2">
           <div className="form-group">
-            <label>
+            <label htmlFor="candidate-email">
               E-mail <span className="req">*</span>
             </label>
-            <input
+            <input id="candidate-email"
               type="email"
               name="email"
               placeholder="E-mail *"
@@ -113,8 +113,8 @@ export default function CandidateForm() {
             )}
           </div>
           <div className="form-group">
-            <label>Confirmer</label>
-            <input
+            <label htmlFor="candidate-emailConfirm">Confirmer</label>
+            <input id="candidate-emailConfirm"
               type="email"
               name="emailConfirm"
               placeholder={"Confirmer l'E-mail *"}
@@ -127,15 +127,15 @@ export default function CandidateForm() {
         </div>
         <div className="form-row-2">
           <div className="form-group">
-            <label>
+            <label htmlFor="candidate-password">
               Mot de passe <span className="req">*</span>
             </label>
             {/* No `name` on purpose: sign-up is disabled, the value is never sent. */}
-            <input type="password" placeholder="Mot de passe *" />
+            <input id="candidate-password" type="password" placeholder="Mot de passe *" />
           </div>
           <div className="form-group">
-            <label>Confirmer</label>
-            <input
+            <label htmlFor="candidate-password-confirm">Confirmer</label>
+            <input id="candidate-password-confirm"
               type="password"
               placeholder="Confirmer le mot de passe *"
             />
@@ -148,10 +148,10 @@ export default function CandidateForm() {
         <div className="form-section-title">Identification</div>
         <div className="form-row-2">
           <div className="form-group">
-            <label>
+            <label htmlFor="candidate-lastName">
               Nom <span className="req">*</span>
             </label>
-            <input
+            <input id="candidate-lastName"
               type="text"
               name="lastName"
               placeholder="Nom *"
@@ -162,10 +162,10 @@ export default function CandidateForm() {
             )}
           </div>
           <div className="form-group">
-            <label>
+            <label htmlFor="candidate-firstName">
               Prénom <span className="req">*</span>
             </label>
-            <input
+            <input id="candidate-firstName"
               type="text"
               name="firstName"
               placeholder="prénom *"
@@ -178,18 +178,18 @@ export default function CandidateForm() {
         </div>
         <div className="form-row-2">
           <div className="form-group">
-            <label>Sexe</label>
-            <select name="sex" defaultValue="">
+            <label htmlFor="candidate-sex">Sexe</label>
+            <select id="candidate-sex" name="sex" defaultValue="">
               <option value="">-- Sélectionner --</option>
               <option value="M">Masculin</option>
               <option value="F">Féminin</option>
             </select>
           </div>
           <div className="form-group">
-            <label>
+            <label htmlFor="candidate-birthDate">
               Date de Naissance <span className="req">*</span>
             </label>
-            <input
+            <input id="candidate-birthDate"
               type="text"
               name="birthDate"
               placeholder="Date de Naissance *"
@@ -202,8 +202,8 @@ export default function CandidateForm() {
         </div>
         <div className="form-row-2">
           <div className="form-group">
-            <label>Situation</label>
-            <select name="situation" defaultValue="">
+            <label htmlFor="candidate-situation">Situation</label>
+            <select id="candidate-situation" name="situation" defaultValue="">
               <option value="">-- Sélectionner --</option>
               <option value="celibataire">Célibataire</option>
               <option value="marie">Marié(e)</option>
@@ -212,10 +212,10 @@ export default function CandidateForm() {
             </select>
           </div>
           <div className="form-group">
-            <label>
+            <label htmlFor="candidate-city">
               Ville <span className="req">*</span>
             </label>
-            <input
+            <input id="candidate-city"
               type="text"
               name="city"
               placeholder="ville *"
@@ -227,10 +227,10 @@ export default function CandidateForm() {
           </div>
         </div>
         <div className="form-group">
-          <label>
+          <label htmlFor="candidate-address">
             Adresse <span className="req">*</span>
           </label>
-          <textarea
+          <textarea id="candidate-address"
             name="address"
             placeholder="Adresse"
             aria-invalid={Boolean(errorFor('address'))}
@@ -241,10 +241,10 @@ export default function CandidateForm() {
         </div>
         <div className="form-row-2">
           <div className="form-group">
-            <label>
+            <label htmlFor="candidate-phone">
               Tél ou Gsm <span className="req">*</span>
             </label>
-            <input
+            <input id="candidate-phone"
               type="tel"
               name="phone"
               placeholder="Tél ou Gsm"
@@ -255,8 +255,8 @@ export default function CandidateForm() {
             )}
           </div>
           <div className="form-group">
-            <label>Tél ou Gsm 2</label>
-            <input type="tel" name="phone2" placeholder="Tél ou Gsm 2" />
+            <label htmlFor="candidate-phone2">Tél ou Gsm 2</label>
+            <input id="candidate-phone2" type="tel" name="phone2" placeholder="Tél ou Gsm 2" />
           </div>
         </div>
       </div>
@@ -265,8 +265,8 @@ export default function CandidateForm() {
       <div className="form-section">
         <div className="form-section-title">Formations &amp; Expériences</div>
         <div className="form-group">
-          <label>Diplômes</label>
-          <select name="diploma" defaultValue="">
+          <label htmlFor="candidate-diploma">Diplômes</label>
+          <select id="candidate-diploma" name="diploma" defaultValue="">
             <option value="">-- Sélectionner --</option>
             <option value="aucun">Aucun diplôme</option>
             <option value="cep">CEP</option>
@@ -278,10 +278,10 @@ export default function CandidateForm() {
           </select>
         </div>
         <div className="form-group">
-          <label>
+          <label htmlFor="candidate-experience">
             Expériences <span className="req">*</span>
           </label>
-          <textarea
+          <textarea id="candidate-experience"
             name="experience"
             placeholder="Vos Expériences *"
             aria-invalid={Boolean(errorFor('experience'))}
@@ -296,10 +296,10 @@ export default function CandidateForm() {
       <div className="form-section">
         <div className="form-section-title">Compétences</div>
         <div className="form-group">
-          <label>
+          <label htmlFor="candidate-skills">
             Compétences Spécifiques <span className="req">*</span>
           </label>
-          <textarea
+          <textarea id="candidate-skills"
             name="skills"
             placeholder="Compétences Spécifiques*"
             aria-invalid={Boolean(errorFor('skills'))}
@@ -314,9 +314,9 @@ export default function CandidateForm() {
       <div className="form-section">
         <div className="form-section-title">Envoyez votre CV</div>
         <div className="form-group">
-          <label>CV + Photo</label>
-          <input type="file" name="cv" accept=".pdf,.doc,.docx,image/jpeg,image/png,image/webp" />
-          <small style={{ color: '#999', fontSize: '11px' }}>
+          <label htmlFor="candidate-cv">CV + Photo</label>
+          <input id="candidate-cv" type="file" name="cv" accept=".pdf,.doc,.docx,image/jpeg,image/png,image/webp" />
+          <small style={{ color: '#666', fontSize: '11px' }}>
             PDF, Word, JPEG, PNG ou WEBP — 4 Mo maximum
           </small>
           {errorFor('cv') && (
@@ -328,10 +328,10 @@ export default function CandidateForm() {
       <div className="form-section">
         <CaptchaField />
         <div className="form-group">
-          <label>
+          <label htmlFor="candidate-human">
             Vous êtes un être Humain <span className="req">*</span>
           </label>
-          <input
+          <input id="candidate-human"
             type="text"
             name="human"
             placeholder="Vous êtes un être Humain *"
